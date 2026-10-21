@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "POS.Core", "POS.Core\POS.Core.csproj", "{57FA3BF5-9244-43F9-878B-1255AEB5218A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "POS.Console", "POS.Console\POS.Console.csproj", "{210AF8C2-115F-4480-B2C1-0A1E73A9F3D6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{57FA3BF5-9244-43F9-878B-1255AEB5218A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{57FA3BF5-9244-43F9-878B-1255AEB5218A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{57FA3BF5-9244-43F9-878B-1255AEB5218A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{57FA3BF5-9244-43F9-878B-1255AEB5218A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{210AF8C2-115F-4480-B2C1-0A1E73A9F3D6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{210AF8C2-115F-4480-B2C1-0A1E73A9F3D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{210AF8C2-115F-4480-B2C1-0A1E73A9F3D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{210AF8C2-115F-4480-B2C1-0A1E73A9F3D6}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

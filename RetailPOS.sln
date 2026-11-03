@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "POS.Core", "POS.Core\POS.Co
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "POS.Console", "POS.Console\POS.Console.csproj", "{210AF8C2-115F-4480-B2C1-0A1E73A9F3D6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "POS.Desktop", "POS.Desktop\POS.Desktop.csproj", "{F24A61B2-4754-47BF-B40A-DFA65BE764B1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,5 +26,9 @@ Global
 		{210AF8C2-115F-4480-B2C1-0A1E73A9F3D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{210AF8C2-115F-4480-B2C1-0A1E73A9F3D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{210AF8C2-115F-4480-B2C1-0A1E73A9F3D6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F24A61B2-4754-47BF-B40A-DFA65BE764B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F24A61B2-4754-47BF-B40A-DFA65BE764B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F24A61B2-4754-47BF-B40A-DFA65BE764B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F24A61B2-4754-47BF-B40A-DFA65BE764B1}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

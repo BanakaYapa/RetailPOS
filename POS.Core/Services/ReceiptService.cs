@@ -7,7 +7,7 @@ namespace POS.Core.Services;
 
 public static class ReceiptService
 {
-    public static string GenerateReceipt(Sale sale, string cashierName)
+    public static string GenerateReceipt(Sale sale, string cashierName, Customer? customer = null)
     {
         var sb = new StringBuilder();
         sb.AppendLine("========================================");
@@ -17,6 +17,10 @@ public static class ReceiptService
         sb.AppendLine($"Receipt #: {sale.Id.ToString().PadLeft(6, '0')}");
         sb.AppendLine($"Date:      {sale.SaleDate:yyyy-MM-dd HH:mm:ss}");
         sb.AppendLine($"Cashier:   {cashierName}");
+        if (customer != null)
+        {
+            sb.AppendLine($"Customer:  {customer.Name} ({customer.PhoneNumber})");
+        }
         sb.AppendLine("----------------------------------------");
         sb.AppendLine("Item                  Qty  Price   Total");
         sb.AppendLine("----------------------------------------");
@@ -44,13 +48,19 @@ public static class ReceiptService
             sb.AppendLine($"Tendered:                    ${sale.AmountTendered,8:F2}");
             sb.AppendLine($"Change:                      ${sale.ChangeDue,8:F2}");
         }
+        if (customer != null)
+        {
+            sb.AppendLine("----------------------------------------");
+            sb.AppendLine($"Points Redeemed:             {sale.PointsRedeemed,9}");
+            sb.AppendLine($"Points Earned:              +{sale.PointsEarned,8}");
+            sb.AppendLine($"Updated Points Balance:      {customer.LoyaltyPoints,9}");
+        }
         sb.AppendLine("========================================");
         sb.AppendLine("       Thank you for your business!     ");
         sb.AppendLine("========================================");
 
         var receiptText = sb.ToString();
 
-        // Save receipt to local app directory
         try
         {
             var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RetailPOS", "Receipts");
@@ -60,7 +70,6 @@ public static class ReceiptService
         }
         catch
         {
-            // Fallback gracefully if directory is restricted
         }
 
         return receiptText;

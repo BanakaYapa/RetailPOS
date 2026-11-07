@@ -18,6 +18,11 @@ public class Sale
     public decimal ChangeDue { get; set; }
     public bool IsRefunded { get; set; } = false;
 
+    public int? CustomerId { get; set; }
+    public Customer? Customer { get; set; }
+    public int PointsEarned { get; set; }
+    public int PointsRedeemed { get; set; }
+
     public int UserId { get; set; }
     public User User { get; set; } = null!;
 

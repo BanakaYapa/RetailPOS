@@ -29,10 +29,23 @@ public class CartItem : ReactiveObject
     public decimal TotalPrice => Product.Price * Quantity;
 }
 
+public class HeldOrder
+{
+    public int HoldId { get; set; }
+    public DateTime HeldAt { get; set; }
+    public List<CartItem> Items { get; set; } = new();
+    public Customer? Customer { get; set; }
+    public decimal DiscountPercent { get; set; }
+    public decimal TotalPreview { get; set; }
+
+    public string Summary => $"#{HoldId} ({HeldAt:HH:mm}) • {(Customer?.Name ?? "Walk-in")} • {Items.Sum(i => i.Quantity)} items (${TotalPreview:F2})";
+}
+
 public class MainViewModel : ViewModelBase
 {
     private const decimal TaxRate = 0.08m;
     private List<Product> _allProducts = new();
+    private int _nextHoldId = 1;
 
     public User CurrentUser { get; }
     public bool IsManager => string.Equals(CurrentUser.Role, "Manager", StringComparison.OrdinalIgnoreCase);
@@ -40,6 +53,7 @@ public class MainViewModel : ViewModelBase
 
     public ObservableCollection<Product> Products { get; } = new();
     public ObservableCollection<CartItem> CartItems { get; } = new();
+    public ObservableCollection<HeldOrder> HeldOrders { get; } = new();
     public ObservableCollection<string> RecentStockLogs { get; } = new();
 
     private string _lowStockBanner = string.Empty;
@@ -73,6 +87,50 @@ public class MainViewModel : ViewModelBase
         get => _statusMessage;
         set => this.RaiseAndSetIfChanged(ref _statusMessage, value);
     }
+
+    // Customer Loyalty CRM Properties
+    private string _customerPhoneInput = string.Empty;
+    public string CustomerPhoneInput
+    {
+        get => _customerPhoneInput;
+        set => this.RaiseAndSetIfChanged(ref _customerPhoneInput, value);
+    }
+
+    private string _customerNameInput = string.Empty;
+    public string CustomerNameInput
+    {
+        get => _customerNameInput;
+        set => this.RaiseAndSetIfChanged(ref _customerNameInput, value);
+    }
+
+    private Customer? _selectedCustomer;
+    public Customer? SelectedCustomer
+    {
+        get => _selectedCustomer;
+        set
+        {
+            this.RaiseAndSetIfChanged(ref _selectedCustomer, value);
+            this.RaisePropertyChanged(nameof(CustomerStatusText));
+            this.RaisePropertyChanged(nameof(CanRedeemPoints));
+        }
+    }
+
+    public string CustomerStatusText => SelectedCustomer == null
+        ? "No customer attached (Walk-in)"
+        : $"{SelectedCustomer.Name} • {SelectedCustomer.LoyaltyPoints} pts";
+
+    private bool _redeemPointsApplied;
+    public bool RedeemPointsApplied
+    {
+        get => _redeemPointsApplied;
+        set
+        {
+            this.RaiseAndSetIfChanged(ref _redeemPointsApplied, value);
+            RecalculateTotals();
+        }
+    }
+
+    public bool CanRedeemPoints => SelectedCustomer != null && SelectedCustomer.LoyaltyPoints >= 100;
 
     // Financial Totals
     private decimal _subtotal;
@@ -220,8 +278,14 @@ public class MainViewModel : ViewModelBase
     public ReactiveCommand<CartItem, Unit> DecreaseQuantityCommand { get; }
     public ReactiveCommand<CartItem, Unit> RemoveFromCartCommand { get; }
     public ReactiveCommand<Unit, Unit> ClearCartCommand { get; }
+    public ReactiveCommand<Unit, Unit> HoldCartCommand { get; }
+    public ReactiveCommand<HeldOrder, Unit> RecallHeldOrderCommand { get; }
     public ReactiveCommand<Unit, Unit> CheckoutCommand { get; }
     public ReactiveCommand<Unit, Unit> AddNewProductCommand { get; }
+
+    public ReactiveCommand<Unit, Unit> LookupOrAddCustomerCommand { get; }
+    public ReactiveCommand<Unit, Unit> ToggleRedeemPointsCommand { get; }
+    public ReactiveCommand<Unit, Unit> ClearCustomerCommand { get; }
 
     public ReactiveCommand<Unit, Unit> OpenInventoryModalCommand { get; }
     public ReactiveCommand<Unit, Unit> CloseInventoryModalCommand { get; }
@@ -231,6 +295,7 @@ public class MainViewModel : ViewModelBase
     public ReactiveCommand<Unit, Unit> CloseReportModalCommand { get; }
     public ReactiveCommand<Unit, Unit> RunXReportCommand { get; }
     public ReactiveCommand<Unit, Unit> RunZReportCommand { get; }
+    public ReactiveCommand<Unit, Unit> ExportCsvCommand { get; }
 
     public MainViewModel() : this(new User { Id = 1, Username = "admin", Role = "Manager" })
     {
@@ -253,6 +318,61 @@ public class MainViewModel : ViewModelBase
         {
             if (!IsManager || product == null || product.StockQuantity <= 0) return;
             AdjustStock(product.Id, -1, "Damaged/Shrinkage (-1)");
+        });
+
+        LookupOrAddCustomerCommand = ReactiveCommand.Create(() =>
+        {
+            var phone = CustomerPhoneInput?.Trim();
+            if (string.IsNullOrEmpty(phone))
+            {
+                StatusMessage = "Enter a customer phone number first.";
+                return;
+            }
+
+            using var context = new PosDbContext();
+            var existing = context.Customers.FirstOrDefault(c => c.PhoneNumber == phone);
+            if (existing != null)
+            {
+                SelectedCustomer = existing;
+                CustomerNameInput = existing.Name;
+                StatusMessage = $"Customer found: {existing.Name} ({existing.LoyaltyPoints} pts).";
+            }
+            else
+            {
+                var newName = string.IsNullOrWhiteSpace(CustomerNameInput) ? $"Customer {phone}" : CustomerNameInput.Trim();
+                var created = new Customer
+                {
+                    PhoneNumber = phone,
+                    Name = newName,
+                    LoyaltyPoints = 0
+                };
+                context.Customers.Add(created);
+                context.SaveChanges();
+                SelectedCustomer = created;
+                StatusMessage = $"Registered new customer: {created.Name}.";
+            }
+        });
+
+        ToggleRedeemPointsCommand = ReactiveCommand.Create(() =>
+        {
+            if (SelectedCustomer == null || SelectedCustomer.LoyaltyPoints < 100)
+            {
+                StatusMessage = "Customer needs at least 100 points to redeem $5.00 off.";
+                return;
+            }
+            RedeemPointsApplied = !RedeemPointsApplied;
+            StatusMessage = RedeemPointsApplied
+                ? "Redeemed 100 loyalty points for $5.00 off!"
+                : "Removed loyalty points redemption.";
+        });
+
+        ClearCustomerCommand = ReactiveCommand.Create(() =>
+        {
+            SelectedCustomer = null;
+            CustomerPhoneInput = string.Empty;
+            CustomerNameInput = string.Empty;
+            RedeemPointsApplied = false;
+            StatusMessage = "Detached customer from current sale.";
         });
 
         IncreaseQuantityCommand = ReactiveCommand.Create<CartItem>(item =>
@@ -296,10 +416,65 @@ public class MainViewModel : ViewModelBase
         ClearCartCommand = ReactiveCommand.Create(() =>
         {
             CartItems.Clear();
+            RedeemPointsApplied = false;
             RecalculateTotals();
             AmountTenderedText = string.Empty;
             ChangeDue = 0;
             StatusMessage = "Cart cleared.";
+        });
+
+        HoldCartCommand = ReactiveCommand.Create(() =>
+        {
+            if (!CartItems.Any())
+            {
+                StatusMessage = "Cart is empty—nothing to hold.";
+                return;
+            }
+
+            var held = new HeldOrder
+            {
+                HoldId = _nextHoldId++,
+                HeldAt = DateTime.Now,
+                Items = CartItems.Select(ci => new CartItem { Product = ci.Product, Quantity = ci.Quantity }).ToList(),
+                Customer = SelectedCustomer,
+                DiscountPercent = DiscountPercent,
+                TotalPreview = CartTotal
+            };
+
+            HeldOrders.Add(held);
+
+            CartItems.Clear();
+            SelectedCustomer = null;
+            CustomerPhoneInput = string.Empty;
+            CustomerNameInput = string.Empty;
+            DiscountPercent = 0;
+            RedeemPointsApplied = false;
+            AmountTenderedText = string.Empty;
+            RecalculateTotals();
+
+            StatusMessage = $"Order #{held.HoldId} placed on hold.";
+        });
+
+        RecallHeldOrderCommand = ReactiveCommand.Create<HeldOrder>(held =>
+        {
+            if (held == null) return;
+
+            CartItems.Clear();
+            foreach (var item in held.Items)
+            {
+                CartItems.Add(item);
+            }
+
+            SelectedCustomer = held.Customer;
+            CustomerPhoneInput = held.Customer?.PhoneNumber ?? string.Empty;
+            CustomerNameInput = held.Customer?.Name ?? string.Empty;
+            DiscountPercent = held.DiscountPercent;
+            RedeemPointsApplied = false;
+
+            HeldOrders.Remove(held);
+            RecalculateTotals();
+
+            StatusMessage = $"Recalled Held Order #{held.HoldId}.";
         });
 
         CheckoutCommand = ReactiveCommand.Create(() =>
@@ -321,8 +496,13 @@ public class MainViewModel : ViewModelBase
             }
 
             Sale completedSale;
+            Customer? receiptCustomer = null;
+
             using (var context = new PosDbContext())
             {
+                int pointsRedeemed = RedeemPointsApplied ? 100 : 0;
+                int pointsEarned = (int)Math.Floor(CartTotal);
+
                 completedSale = new Sale
                 {
                     SaleDate = DateTime.Now,
@@ -333,6 +513,9 @@ public class MainViewModel : ViewModelBase
                     PaymentMethod = SelectedPaymentMethod,
                     AmountTendered = tendered,
                     ChangeDue = tendered - CartTotal,
+                    CustomerId = SelectedCustomer?.Id,
+                    PointsRedeemed = pointsRedeemed,
+                    PointsEarned = SelectedCustomer != null ? pointsEarned : 0,
                     UserId = CurrentUser.Id
                 };
 
@@ -352,6 +535,16 @@ public class MainViewModel : ViewModelBase
                     }
                 }
 
+                if (SelectedCustomer != null)
+                {
+                    var dbCustomer = context.Customers.Find(SelectedCustomer.Id);
+                    if (dbCustomer != null)
+                    {
+                        dbCustomer.LoyaltyPoints = Math.Max(0, dbCustomer.LoyaltyPoints - pointsRedeemed + pointsEarned);
+                        receiptCustomer = dbCustomer;
+                    }
+                }
+
                 context.Sales.Add(completedSale);
                 context.SaveChanges();
 
@@ -361,12 +554,14 @@ public class MainViewModel : ViewModelBase
                 }
             }
 
-            LastReceipt = ReceiptService.GenerateReceipt(completedSale, CurrentUser.Username);
-            StatusMessage = $"Sale #{completedSale.Id} complete! Receipt generated. Change: ${completedSale.ChangeDue:F2}";
+            LastReceipt = ReceiptService.GenerateReceipt(completedSale, CurrentUser.Username, receiptCustomer);
+            StatusMessage = $"Sale #{completedSale.Id} complete! Change: ${completedSale.ChangeDue:F2}";
 
             CartItems.Clear();
             AmountTenderedText = string.Empty;
             DiscountPercent = 0;
+            RedeemPointsApplied = false;
+            SelectedCustomer = receiptCustomer;
             RecalculateTotals();
             LoadProducts();
         });
@@ -506,6 +701,14 @@ public class MainViewModel : ViewModelBase
             AuditReportText = ReportService.FormatReport(data, CurrentUser.Username);
             StatusMessage = "Z-Report (End-of-day closure) generated & saved to disk.";
         });
+
+        ExportCsvCommand = ReactiveCommand.Create(() =>
+        {
+            if (!IsManager) return;
+            var folder = CsvExportService.ExportSalesAndInventory();
+            AuditReportText = $"CSV Export Complete!\n\nSaved Sales & Inventory CSV files to:\n{folder}";
+            StatusMessage = "Exported Sales & Inventory CSV files!";
+        });
     }
 
     private void AdjustStock(int productId, int delta, string reason)
@@ -605,7 +808,10 @@ public class MainViewModel : ViewModelBase
     private void RecalculateTotals()
     {
         Subtotal = CartItems.Sum(ci => ci.TotalPrice);
-        DiscountAmount = Subtotal * (DiscountPercent / 100m);
+        var percentDisc = Subtotal * (DiscountPercent / 100m);
+        var loyaltyDisc = RedeemPointsApplied ? 5.00m : 0m;
+        DiscountAmount = Math.Min(Subtotal, percentDisc + loyaltyDisc);
+        
         var discountedSubtotal = Subtotal - DiscountAmount;
         TaxAmount = discountedSubtotal * TaxRate;
         CartTotal = discountedSubtotal + TaxAmount;

@@ -14,6 +14,7 @@ public class PosDbContext : DbContext
     public DbSet<Sale> Sales => Set<Sale>();
     public DbSet<SaleItem> SaleItems => Set<SaleItem>();
     public DbSet<StockLog> StockLogs => Set<StockLog>();
+    public DbSet<Customer> Customers => Set<Customer>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -33,6 +34,16 @@ public class PosDbContext : DbContext
 
         EnsureUser("admin", "admin123", "Manager");
         EnsureUser("cashier1", "cashier123", "Cashier");
+
+        if (!Customers.Any())
+        {
+            Customers.Add(new Customer
+            {
+                Name = "Walk-in VIP",
+                PhoneNumber = "0771234567",
+                LoyaltyPoints = 250
+            });
+        }
 
         SaveChanges();
     }

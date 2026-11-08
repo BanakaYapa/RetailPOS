@@ -1,0 +1,12 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:POS.Desktop.ViewModels"
+             x:Class="POS.Desktop.Views.StaffManagementView"
+             x:DataType="vm:StaffManagementViewModel">
+    <Border Margin="20" Background="#252526" CornerRadius="8" Padding="20">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="10">
+            <TextBlock Text="👔 Staff &amp; Access Control" FontSize="22" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
+            <TextBlock Text="Next feature: Create cashiers/managers, deactivate accounts, and reset PBKDF2 passwords." Foreground="#888888" HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Border>
+</UserControl>

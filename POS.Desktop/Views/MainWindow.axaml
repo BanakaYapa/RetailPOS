@@ -3,248 +3,93 @@
         xmlns:vm="using:POS.Desktop.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="1240" d:DesignHeight="820"
-        Width="1240" Height="820"
+        mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="820"
+        Width="1280" Height="820"
         WindowStartupLocation="CenterScreen"
         x:Class="POS.Desktop.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        x:Name="RootWindow"
-        Title="Retail POS - Cashier Terminal"
-        Background="#1e1e1e">
+        Title="Retail POS Enterprise Suite"
+        Background="#181818">
 
-    <Grid>
-        <!-- MAIN TERMINAL LAYOUT -->
-        <Grid RowDefinitions="Auto, *" Margin="15">
-            
-            <!-- TOP BAR -->
-            <Border Grid.Row="0" Background="#2d2d2d" CornerRadius="8" Padding="15,10" Margin="0,0,0,15">
-                <Grid ColumnDefinitions="Auto, *, Auto, Auto, Auto, Auto, Auto">
-                    <TextBlock Grid.Column="0" Text="Retail POS" FontSize="20" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" Margin="0,0,20,0"/>
-                    <TextBlock Grid.Column="1" Text="{Binding StatusMessage}" FontSize="14" Foreground="#dcdcaa" VerticalAlignment="Center"/>
-                    <TextBlock Grid.Column="2" Text="{Binding LowStockBanner}" FontSize="13" FontWeight="Bold" Foreground="#ffb74d" VerticalAlignment="Center" Margin="15,0"/>
-                    <TextBlock Grid.Column="3" Text="{Binding UserDisplayText}" FontSize="14" Foreground="#4ec9b0" VerticalAlignment="Center" Margin="15,0"/>
-                    <Button Grid.Column="4" Content="Returns &amp; Logs" IsVisible="{Binding IsManager}" Command="{Binding OpenInventoryModalCommand}" Background="#6f42c1" Foreground="White" FontWeight="SemiBold" Padding="12,6" CornerRadius="4" Margin="0,0,8,0"/>
-                    <Button Grid.Column="5" Content="Daily Reports" IsVisible="{Binding IsManager}" Command="{Binding OpenReportModalCommand}" Background="#007acc" Foreground="White" FontWeight="SemiBold" Padding="12,6" CornerRadius="4" Margin="0,0,8,0"/>
-                    <Button Grid.Column="6" Content="Logout" Click="LogoutButton_Click" Background="#d9534f" Foreground="White" FontWeight="SemiBold" Padding="12,6" CornerRadius="4"/>
-                </Grid>
-            </Border>
-
-            <!-- MAIN CONTENT -->
-            <Grid Grid.Row="1" ColumnDefinitions="*, 460">
+    <Grid ColumnDefinitions="240, *">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <Border Grid.Column="0" Background="#1e1e1e" BorderBrush="#2d2d2d" BorderThickness="0,0,1,0">
+            <Grid RowDefinitions="Auto, *, Auto" Margin="14">
                 
-                <!-- LEFT: Product Catalog & Manager Panel -->
-                <Grid Grid.Column="0" RowDefinitions="Auto, *, Auto" Margin="0,0,15,0">
-                    <TextBox x:Name="BarcodeSearchBox"
-                             Grid.Row="0"
-                             Text="{Binding SearchQuery}"
-                             Watermark="Scan barcode or type name (Press Enter to quick-add)..."
-                             Height="40"
-                             FontSize="15"
-                             VerticalContentAlignment="Center"
-                             KeyDown="BarcodeSearchBox_KeyDown"
-                             Margin="0,0,0,12"/>
-                    
-                    <ListBox Grid.Row="1" ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}" Background="#2d2d2d" CornerRadius="8">
-                        <ListBox.ItemTemplate>
-                            <DataTemplate>
-                                <Grid ColumnDefinitions="*, Auto, Auto, Auto, Auto, Auto" Margin="8">
-                                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16" Foreground="White"/>
-                                        <TextBlock Text="{Binding Barcode, StringFormat='Barcode: {0}'}" FontSize="12" Foreground="#aaaaaa"/>
-                                    </StackPanel>
-                                    <TextBlock Grid.Column="1" Text="{Binding StockQuantity, StringFormat='Stock: {0}'}" FontSize="13" Foreground="#cccccc" VerticalAlignment="Center" Margin="12,0"/>
-                                    <Button Grid.Column="2" Content="+10 Stock" IsVisible="{Binding #RootWindow.DataContext.IsManager}" Command="{Binding #RootWindow.DataContext.RestockProductCommand}" CommandParameter="{Binding}" Background="#2e7d32" Foreground="White" FontSize="11" Padding="8,4" Margin="4,0"/>
-                                    <Button Grid.Column="3" Content="-1 Dmg" IsVisible="{Binding #RootWindow.DataContext.IsManager}" Command="{Binding #RootWindow.DataContext.MarkDamageCommand}" CommandParameter="{Binding}" Background="#c62828" Foreground="White" FontSize="11" Padding="8,4" Margin="4,0"/>
-                                    <TextBlock Grid.Column="4" Text="{Binding Price, StringFormat='${0:F2}'}" FontSize="16" FontWeight="SemiBold" Foreground="#4ec9b0" VerticalAlignment="Center" Margin="12,0"/>
-                                    <Button Grid.Column="5" Content="+ Add" Command="{Binding #RootWindow.DataContext.AddToCartCommand}" CommandParameter="{Binding}" Background="#007acc" Foreground="White" Padding="15,8"/>
-                                </Grid>
-                            </DataTemplate>
-                        </ListBox.ItemTemplate>
-                    </ListBox>
+                <!-- BRANDING -->
+                <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,24">
+                    <TextBlock Text="RETAIL POS" FontSize="20" FontWeight="Black" Foreground="White" LetterSpacing="1"/>
+                    <TextBlock Text="Enterprise Edition" FontSize="11" Foreground="#4ec9b0" FontWeight="SemiBold"/>
+                </StackPanel>
 
-                    <!-- MANAGER ONLY -->
-                    <Border Grid.Row="2" IsVisible="{Binding IsManager}" Background="#252526" BorderBrush="#007acc" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,15,0,0">
-                        <StackPanel>
-                            <TextBlock Text="Manager Panel: Quick Add Product" FontSize="14" FontWeight="Bold" Foreground="#4ec9b0" Margin="0,0,0,8"/>
-                            <Grid ColumnDefinitions="2*, *, *, *, Auto">
-                                <TextBox Grid.Column="0" Text="{Binding NewProductName}" Watermark="Product Name" Margin="0,0,8,0"/>
-                                <TextBox Grid.Column="1" Text="{Binding NewProductBarcode}" Watermark="Barcode" Margin="0,0,8,0"/>
-                                <TextBox Grid.Column="2" Text="{Binding NewProductPrice}" Watermark="Price" Margin="0,0,8,0"/>
-                                <TextBox Grid.Column="3" Text="{Binding NewProductStock}" Watermark="Stock" Margin="0,0,8,0"/>
-                                <Button Grid.Column="4" Content="+ Add Item" Command="{Binding AddNewProductCommand}" Background="#007acc" Foreground="White" FontWeight="Bold"/>
-                            </Grid>
-                        </StackPanel>
-                    </Border>
-                </Grid>
+                <!-- NAV BUTTONS -->
+                <StackPanel Grid.Row="1" Spacing="8">
+                    <!-- Dashboard (Manager Only) -->
+                    <Button Content="📊 Dashboard" 
+                            IsVisible="{Binding IsManager}" 
+                            Command="{Binding NavigateDashboardCommand}" 
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" 
+                            Background="#2d2d2d" Foreground="White" Padding="12,10" CornerRadius="6" FontWeight="SemiBold"/>
 
-                <!-- RIGHT: Customer Loyalty, Cart & Complete Checkout Section -->
-                <Border Grid.Column="1" Background="#2d2d2d" CornerRadius="8" Padding="15">
-                    <ScrollViewer>
-                        <StackPanel Spacing="8">
-                            
-                            <!-- Customer Loyalty CRM Box -->
-                            <Border Background="#252526" BorderBrush="#444" BorderThickness="1" CornerRadius="6" Padding="10">
-                                <StackPanel Spacing="6">
-                                    <Grid ColumnDefinitions="*, Auto">
-                                        <TextBlock Grid.Column="0" Text="{Binding CustomerStatusText}" FontSize="13" FontWeight="Bold" Foreground="#4ec9b0" VerticalAlignment="Center"/>
-                                        <Button Grid.Column="1" Content="✕" Command="{Binding ClearCustomerCommand}" Background="#444" Foreground="White" FontSize="11" Padding="6,2"/>
-                                    </Grid>
-                                    <Grid ColumnDefinitions="*, *, Auto">
-                                        <TextBox Grid.Column="0" Text="{Binding CustomerPhoneInput}" Watermark="Phone (0771234567)" FontSize="12" Margin="0,0,6,0"/>
-                                        <TextBox Grid.Column="1" Text="{Binding CustomerNameInput}" Watermark="Name (if new)" FontSize="12" Margin="0,0,6,0"/>
-                                        <Button Grid.Column="2" Content="Lookup / Add" Command="{Binding LookupOrAddCustomerCommand}" Background="#007acc" Foreground="White" FontSize="12" FontWeight="SemiBold"/>
-                                    </Grid>
-                                    <Button Content="Redeem 100 Pts (-$5.00)" IsEnabled="{Binding CanRedeemPoints}" Command="{Binding ToggleRedeemPointsCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#6f42c1" Foreground="White" FontSize="12" FontWeight="Bold" Padding="6"/>
-                                </StackPanel>
-                            </Border>
+                    <!-- Register Terminal -->
+                    <Button Content="🛒 POS Terminal" 
+                            Command="{Binding NavigateTerminalCommand}" 
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" 
+                            Background="#2d2d2d" Foreground="White" Padding="12,10" CornerRadius="6" FontWeight="SemiBold"/>
 
-                            <!-- Cart Header with Hold & Clear -->
-                            <Grid ColumnDefinitions="*, Auto, Auto">
-                                <TextBlock Grid.Column="0" Text="Current Sale / Cart" FontSize="17" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
-                                <Button Grid.Column="1" Content="⏸ Hold Order" Command="{Binding HoldCartCommand}" Background="#f0ad4e" Foreground="#111" FontWeight="Bold" Padding="10,4" FontSize="12" Margin="0,0,6,0"/>
-                                <Button Grid.Column="2" Content="Clear" Command="{Binding ClearCartCommand}" Background="#444444" Foreground="White" Padding="10,4" FontSize="12"/>
-                            </Grid>
+                    <!-- Inventory CRUD -->
+                    <Button Content="📦 Inventory CRUD" 
+                            IsVisible="{Binding IsManager}" 
+                            Command="{Binding NavigateInventoryCommand}" 
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" 
+                            Background="#2d2d2d" Foreground="White" Padding="12,10" CornerRadius="6" FontWeight="SemiBold"/>
 
-                            <!-- Held Orders Recall List -->
-                            <Expander Header="Parked / Held Orders" IsExpanded="False">
-                                <ListBox ItemsSource="{Binding HeldOrders}" Background="#1a1a1a" MaxHeight="110" CornerRadius="4">
-                                    <ListBox.ItemTemplate>
-                                        <DataTemplate>
-                                            <Grid ColumnDefinitions="*, Auto" Margin="0,2">
-                                                <TextBlock Grid.Column="0" Text="{Binding Summary}" Foreground="#ffd700" FontSize="12" VerticalAlignment="Center"/>
-                                                <Button Grid.Column="1" Content="Recall" Command="{Binding #RootWindow.DataContext.RecallHeldOrderCommand}" CommandParameter="{Binding}" Background="#007acc" Foreground="White" FontSize="11" Padding="8,2"/>
-                                            </Grid>
-                                        </DataTemplate>
-                                    </ListBox.ItemTemplate>
-                                </ListBox>
-                            </Expander>
-                            
-                            <!-- Cart List -->
-                            <ListBox ItemsSource="{Binding CartItems}" Background="#1e1e1e" CornerRadius="6" MaxHeight="145">
-                                <ListBox.ItemTemplate>
-                                    <DataTemplate>
-                                        <Grid ColumnDefinitions="*, Auto, Auto, Auto, Auto, Auto" Margin="0,4">
-                                            <TextBlock Grid.Column="0" Text="{Binding Product.Name}" Foreground="White" VerticalAlignment="Center"/>
-                                            <Button Grid.Column="1" Content="-" Command="{Binding #RootWindow.DataContext.DecreaseQuantityCommand}" CommandParameter="{Binding}" Background="#333" Foreground="White" Padding="6,2" Margin="6,0,2,0"/>
-                                            <TextBlock Grid.Column="2" Text="{Binding Quantity}" Foreground="#cccccc" VerticalAlignment="Center" Margin="6,0" FontWeight="Bold"/>
-                                            <Button Grid.Column="3" Content="+" Command="{Binding #RootWindow.DataContext.IncreaseQuantityCommand}" CommandParameter="{Binding}" Background="#333" Foreground="White" Padding="6,2" Margin="2,0,8,0"/>
-                                            <TextBlock Grid.Column="4" Text="{Binding TotalPrice, StringFormat='${0:F2}'}" Foreground="#4ec9b0" VerticalAlignment="Center" Width="60" TextAlignment="Right"/>
-                                            <Button Grid.Column="5" Content="✕" Command="{Binding #RootWindow.DataContext.RemoveFromCartCommand}" CommandParameter="{Binding}" Background="#d9534f" Foreground="White" Padding="6,2" Margin="6,0,0,0"/>
-                                        </Grid>
-                                    </DataTemplate>
-                                </ListBox.ItemTemplate>
-                            </ListBox>
+                    <!-- Customers CRUD -->
+                    <Button Content="👥 Customer CRM" 
+                            IsVisible="{Binding IsManager}" 
+                            Command="{Binding NavigateCustomersCommand}" 
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" 
+                            Background="#2d2d2d" Foreground="White" Padding="12,10" CornerRadius="6" FontWeight="SemiBold"/>
 
-                            <!-- Discount Selection -->
-                            <TextBlock Text="Discount:" Foreground="#cccccc" FontWeight="SemiBold" FontSize="13"/>
-                            <Grid ColumnDefinitions="*, *, *, *">
-                                <Button Grid.Column="0" Content="0%" Click="Discount0_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,0,4,0"/>
-                                <Button Grid.Column="1" Content="5%" Click="Discount5_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="2,0,4,0"/>
-                                <Button Grid.Column="2" Content="10%" Click="Discount10_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="2,0,4,0"/>
-                                <Button Grid.Column="3" Content="15%" Click="Discount15_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="2,0,0,0"/>
-                            </Grid>
+                    <!-- Staff CRUD -->
+                    <Button Content="👔 Staff Accounts" 
+                            IsVisible="{Binding IsManager}" 
+                            Command="{Binding NavigateStaffCommand}" 
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" 
+                            Background="#2d2d2d" Foreground="White" Padding="12,10" CornerRadius="6" FontWeight="SemiBold"/>
 
-                            <!-- Breakdown -->
-                            <Separator Background="#444"/>
-                            <Grid ColumnDefinitions="*, Auto">
-                                <TextBlock Grid.Column="0" Text="Subtotal:" Foreground="#aaaaaa"/>
-                                <TextBlock Grid.Column="1" Text="{Binding Subtotal, StringFormat='${0:F2}'}" Foreground="#cccccc"/>
-                            </Grid>
-                            <Grid ColumnDefinitions="*, Auto">
-                                <TextBlock Grid.Column="0" Text="Discount (Promo + Loyalty):" Foreground="#aaaaaa"/>
-                                <TextBlock Grid.Column="1" Text="{Binding DiscountAmount, StringFormat='-${0:F2}'}" Foreground="#e57373"/>
-                            </Grid>
-                            <Grid ColumnDefinitions="*, Auto">
-                                <TextBlock Grid.Column="0" Text="Sales Tax (8%):" Foreground="#aaaaaa"/>
-                                <TextBlock Grid.Column="1" Text="{Binding TaxAmount, StringFormat='${0:F2}'}" Foreground="#cccccc"/>
-                            </Grid>
-                            <Grid ColumnDefinitions="*, Auto">
-                                <TextBlock Grid.Column="0" Text="Total:" FontSize="20" FontWeight="Bold" Foreground="White"/>
-                                <TextBlock Grid.Column="1" Text="{Binding CartTotal, StringFormat='${0:F2}'}" FontSize="22" FontWeight="Bold" Foreground="#4ec9b0"/>
-                            </Grid>
+                    <!-- Shift & Reports -->
+                    <Button Content="📑 Shift &amp; Reports" 
+                            IsVisible="{Binding IsManager}" 
+                            Command="{Binding NavigateShiftAuditCommand}" 
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" 
+                            Background="#2d2d2d" Foreground="White" Padding="12,10" CornerRadius="6" FontWeight="SemiBold"/>
+                </StackPanel>
 
-                            <!-- Payment Method Toggle -->
-                            <Separator Background="#444"/>
-                            <TextBlock Text="Payment Method:" Foreground="#cccccc" FontWeight="SemiBold" FontSize="13"/>
-                            <Grid ColumnDefinitions="*, *">
-                                <Button Grid.Column="0" Content="Cash" Click="CashMode_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,0,4,0" Background="#007acc" Foreground="White"/>
-                                <Button Grid.Column="1" Content="Card" Click="CardMode_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="4,0,0,0" Background="#444" Foreground="White"/>
-                            </Grid>
-
-                            <!-- Cash Tendered & Change -->
-                            <StackPanel IsVisible="{Binding IsCashPayment}" Spacing="6">
-                                <TextBlock Text="Cash Tendered ($):" Foreground="#cccccc" FontSize="13"/>
-                                <TextBox Text="{Binding AmountTenderedText}" Watermark="e.g. 50.00" Height="34"/>
-                                <Grid ColumnDefinitions="*, Auto">
-                                    <TextBlock Grid.Column="0" Text="Change Due:" FontSize="15" FontWeight="Bold" Foreground="White"/>
-                                    <TextBlock Grid.Column="1" Text="{Binding ChangeDue, StringFormat='${0:F2}'}" FontSize="17" FontWeight="Bold" Foreground="#ffd700"/>
-                                </Grid>
-                            </StackPanel>
-
-                            <!-- Checkout Button -->
-                            <Button Content="Complete Sale &amp; Print Receipt" Command="{Binding CheckoutCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#28a745" Foreground="White" FontSize="16" FontWeight="Bold" Padding="12" CornerRadius="6" Margin="0,6,0,0"/>
-
-                            <!-- Live Receipt Preview -->
-                            <Expander Header="View Last Receipt" IsExpanded="False" Margin="0,4,0,0">
-                                <TextBox Text="{Binding LastReceipt}" IsReadOnly="True" FontFamily="Courier New, monospace" FontSize="12" Background="#111" Foreground="#4ec9b0" Height="180" TextWrapping="NoWrap" AcceptsReturn="True"/>
-                            </Expander>
-                        </StackPanel>
-                    </ScrollViewer>
+                <!-- USER BADGE & LOGOUT -->
+                <Border Grid.Row="2" Background="#252526" CornerRadius="6" Padding="12">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="{Binding UserDisplayText}" FontSize="13" Foreground="#4ec9b0" FontWeight="Bold"/>
+                        <Button Content="Logout" Click="LogoutButton_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#d9534f" Foreground="White" FontWeight="Bold" Padding="8,4" CornerRadius="4"/>
+                    </StackPanel>
                 </Border>
             </Grid>
-        </Grid>
+        </Border>
 
-        <!-- MODAL OVERLAY 1: Shift Auditing Reports & CSV Export -->
-        <Grid Background="#B0000000" IsVisible="{Binding IsReportModalOpen}" ZIndex="999">
-            <Border Background="#252526" BorderBrush="#4ec9b0" BorderThickness="1" CornerRadius="8" Width="600" Height="580" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="20">
-                <Grid RowDefinitions="Auto, *, Auto">
-                    <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,0,0,15">
-                        <TextBlock Grid.Column="0" Text="End-of-Day Register Reports &amp; Data Export" FontSize="18" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
-                        <Button Grid.Column="1" Content="✕ Close" Command="{Binding CloseReportModalCommand}" Background="#444" Foreground="White"/>
-                    </Grid>
-
-                    <TextBox Grid.Row="1" Text="{Binding AuditReportText}" IsReadOnly="True" FontFamily="Courier New, monospace" FontSize="13" Background="#111" Foreground="#4ec9b0" AcceptsReturn="True" TextWrapping="NoWrap"/>
-
-                    <Grid Grid.Row="2" ColumnDefinitions="*, *, *" Margin="0,15,0,0">
-                        <Button Grid.Column="0" Content="X-Report (Audit)" Command="{Binding RunXReportCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#007acc" Foreground="White" FontWeight="Bold" Padding="10" Margin="0,0,4,0"/>
-                        <Button Grid.Column="1" Content="Z-Report (Close)" Command="{Binding RunZReportCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#d9534f" Foreground="White" FontWeight="Bold" Padding="10" Margin="4,0,4,0"/>
-                        <Button Grid.Column="2" Content="Export CSV Files" Command="{Binding ExportCsvCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#28a745" Foreground="White" FontWeight="Bold" Padding="10" Margin="4,0,0,0"/>
-                    </Grid>
+        <!-- MAIN WORKSPACE -->
+        <Grid Grid.Column="1" RowDefinitions="Auto, *">
+            
+            <!-- TOP WORKSPACE HEADER -->
+            <Border Grid.Row="0" Background="#1e1e1e" BorderBrush="#2d2d2d" BorderThickness="0,0,0,1" Padding="20,12">
+                <Grid ColumnDefinitions="*, Auto">
+                    <TextBlock Grid.Column="0" Text="{Binding CurrentSectionTitle}" FontSize="18" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                    <TextBlock Grid.Column="1" Text="Status: Terminal Ready" FontSize="12" Foreground="#4ec9b0" VerticalAlignment="Center"/>
                 </Grid>
             </Border>
-        </Grid>
 
-        <!-- MODAL OVERLAY 2: Returns / Refunds & Stock Adjustment Logs -->
-        <Grid Background="#B0000000" IsVisible="{Binding IsInventoryModalOpen}" ZIndex="1000">
-            <Border Background="#252526" BorderBrush="#6f42c1" BorderThickness="1" CornerRadius="8" Width="580" Height="540" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="20">
-                <Grid RowDefinitions="Auto, Auto, Auto, *">
-                    <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,0,0,15">
-                        <TextBlock Grid.Column="0" Text="Process Customer Return &amp; Stock Audit Logs" FontSize="18" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
-                        <Button Grid.Column="1" Content="✕ Close" Command="{Binding CloseInventoryModalCommand}" Background="#444" Foreground="White"/>
-                    </Grid>
-
-                    <!-- Refund By Receipt ID -->
-                    <Border Grid.Row="1" Background="#1e1e1e" CornerRadius="6" Padding="12" Margin="0,0,0,15">
-                        <StackPanel Spacing="8">
-                            <TextBlock Text="Refund Sale by Receipt Number" FontWeight="Bold" Foreground="#ffb74d"/>
-                            <Grid ColumnDefinitions="*, Auto">
-                                <TextBox Grid.Column="0" Text="{Binding RefundSaleIdInput}" Watermark="Enter Sale / Receipt ID (e.g. 1)" Margin="0,0,10,0"/>
-                                <Button Grid.Column="1" Content="Issue Full Refund &amp; Restore Stock" Command="{Binding ProcessRefundCommand}" Background="#d9534f" Foreground="White" FontWeight="Bold"/>
-                            </Grid>
-                        </StackPanel>
-                    </Border>
-
-                    <TextBlock Grid.Row="2" Text="Recent Inventory Adjustment Audit Trail:" FontWeight="SemiBold" Foreground="#cccccc" Margin="0,0,0,8"/>
-
-                    <ListBox Grid.Row="3" ItemsSource="{Binding RecentStockLogs}" Background="#111111" CornerRadius="6">
-                        <ListBox.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding}" FontFamily="Courier New, monospace" FontSize="12" Foreground="#4ec9b0" Margin="4,2"/>
-                            </DataTemplate>
-                        </ListBox.ItemTemplate>
-                    </ListBox>
-                </Grid>
-            </Border>
+            <!-- DYNAMIC ACTIVE VIEW (Swapped by ViewLocator) -->
+            <ContentControl Grid.Row="1" Content="{Binding CurrentView}"/>
         </Grid>
     </Grid>
 </Window>

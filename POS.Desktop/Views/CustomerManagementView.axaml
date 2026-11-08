@@ -3,10 +3,90 @@
              xmlns:vm="using:POS.Desktop.ViewModels"
              x:Class="POS.Desktop.Views.CustomerManagementView"
              x:DataType="vm:CustomerManagementViewModel">
-    <Border Margin="20" Background="#252526" CornerRadius="8" Padding="20">
-        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="10">
-            <TextBlock Text="👥 Customer CRM Management" FontSize="22" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center"/>
-            <TextBlock Text="Next feature: Customer profiles, loyalty balance adjustment, and transaction history." Foreground="#888888" HorizontalAlignment="Center"/>
-        </StackPanel>
-    </Border>
+
+    <Grid ColumnDefinitions="*, 380" Margin="16">
+        
+        <!-- LEFT COLUMN: Customer Directory -->
+        <Grid Grid.Column="0" RowDefinitions="Auto, *" Margin="0,0,16,0">
+            
+            <!-- Search Bar -->
+            <TextBox Grid.Row="0"
+                     Text="{Binding SearchFilter}"
+                     Watermark="Search customer by name or phone number..."
+                     Height="38"
+                     FontSize="14"
+                     VerticalContentAlignment="Center"
+                     Margin="0,0,0,12"/>
+
+            <!-- Customers Directory List -->
+            <Border Grid.Row="1" Background="#252526" CornerRadius="6" Padding="4">
+                <ListBox ItemsSource="{Binding Customers}"
+                         SelectedItem="{Binding SelectedCustomer}"
+                         Background="Transparent">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="*, 160, 120, 100" Margin="8,4">
+                                <TextBlock Grid.Column="0" Text="{Binding Name}" FontWeight="Bold" FontSize="15" Foreground="White" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1" Text="{Binding PhoneNumber, StringFormat='Phone: {0}'}" FontSize="13" Foreground="#cccccc" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="{Binding LoyaltyPoints, StringFormat='{}{0} pts'}" FontSize="15" FontWeight="SemiBold" Foreground="#ffd700" VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="3" Text="Select to Edit" FontSize="11" Foreground="#007acc" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+        </Grid>
+
+        <!-- RIGHT COLUMN: Customer Profile Form & Points Ledger -->
+        <Border Grid.Column="1" Background="#252526" CornerRadius="8" Padding="16">
+            <ScrollViewer>
+                <StackPanel Spacing="12">
+                    
+                    <TextBlock Text="Customer Profile Form" FontSize="17" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="{Binding StatusFeedback}" FontSize="12" Foreground="#ffd700" TextWrapping="Wrap"/>
+                    
+                    <Separator Background="#333333"/>
+
+                    <!-- Form Inputs -->
+                    <TextBlock Text="Customer Full Name:" Foreground="#cccccc" FontSize="12"/>
+                    <TextBox Text="{Binding FormName}" Watermark="e.g. John Doe" Height="34"/>
+
+                    <TextBlock Text="Phone Number:" Foreground="#cccccc" FontSize="12"/>
+                    <TextBox Text="{Binding FormPhone}" Watermark="e.g. 0771234567" Height="34"/>
+
+                    <TextBlock Text="Loyalty Points:" Foreground="#cccccc" FontSize="12"/>
+                    <TextBox Text="{Binding FormPoints}" Watermark="0" Height="34"/>
+
+                    <!-- Save & Clear Buttons -->
+                    <Grid ColumnDefinitions="*, *" Margin="0,8,0,0">
+                        <Button Grid.Column="0" Content="Save Customer" Command="{Binding SaveCustomerCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#007acc" Foreground="White" FontWeight="Bold" Padding="8" Margin="0,0,4,0"/>
+                        <Button Grid.Column="1" Content="Clear Form" Command="{Binding ResetFormCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#444444" Foreground="White" Padding="8" Margin="4,0,0,0"/>
+                    </Grid>
+
+                    <Button Content="🗑 Delete Selected Customer"
+                            IsVisible="{Binding IsEditing}"
+                            Command="{Binding DeleteCustomerCommand}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Background="#d9534f"
+                            Foreground="White"
+                            FontWeight="SemiBold"
+                            Padding="8"/>
+
+                    <Separator Background="#333333" Margin="0,8"/>
+
+                    <!-- Points Ledger Adjuster -->
+                    <TextBlock Text="Manual Loyalty Points Adjustment" FontSize="14" FontWeight="Bold" Foreground="#4ec9b0"/>
+                    <TextBlock Text="Award promotional bonus points or adjust balance:" FontSize="11" Foreground="#888888" TextWrapping="Wrap"/>
+
+                    <Grid ColumnDefinitions="*, Auto, Auto">
+                        <TextBox Grid.Column="0" Text="{Binding PointsAdjustmentDelta}" Watermark="Points" Height="32" Margin="0,0,6,0"/>
+                        <Button Grid.Column="1" Content="+ Award" Command="{Binding AddPointsCommand}" Background="#2e7d32" Foreground="White" FontWeight="Bold" Padding="8,4" Margin="0,0,4,0"/>
+                        <Button Grid.Column="2" Content="- Deduct" Command="{Binding DeductPointsCommand}" Background="#c62828" Foreground="White" FontWeight="Bold" Padding="8,4"/>
+                    </Grid>
+
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
 </UserControl>

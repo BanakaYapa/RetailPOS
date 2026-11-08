@@ -1,15 +1,75 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="POS.Desktop.App"
              xmlns:local="using:POS.Desktop"
-             RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
-
+             x:Class="POS.Desktop.App"
+             RequestedThemeVariant="Dark">
     <Application.DataTemplates>
-        <local:ViewLocator />
+        <local:ViewLocator/>
     </Application.DataTemplates>
 
     <Application.Styles>
         <FluentTheme />
+        
+        <!-- Global Button Polish -->
+        <Style Selector="Button">
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.15"/>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.12"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button:pointerover">
+            <Setter Property="RenderTransform" Value="scale(1.015)"/>
+        </Style>
+        <Style Selector="Button:pressed">
+            <Setter Property="RenderTransform" Value="scale(0.985)"/>
+        </Style>
+
+        <!-- Global Input Polish -->
+        <Style Selector="TextBox">
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Background" Value="#13161c"/>
+            <Setter Property="BorderBrush" Value="#29303d"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#e6edf3"/>
+            <Setter Property="Padding" Value="10,6"/>
+        </Style>
+        <Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+            <Setter Property="BorderBrush" Value="#00E5A3"/>
+            <Setter Property="Background" Value="#171b22"/>
+        </Style>
+
+        <!-- Global ListBox Polish -->
+        <Style Selector="ListBoxItem">
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="Padding" Value="4"/>
+        </Style>
+        <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+            <Setter Property="Background" Value="#212631"/>
+        </Style>
     </Application.Styles>
+
+    <Application.Resources>
+        <!-- Color Palette -->
+        <Color x:Key="BgDark">#0e1117</Color>
+        <Color x:Key="SurfaceDark">#161b22</Color>
+        <Color x:Key="SurfaceElevated">#1c212a</Color>
+        <Color x:Key="BorderMuted">#2a313d</Color>
+        <Color x:Key="PrimaryAccent">#00E5A3</Color>
+        <Color x:Key="TextHigh">#f0f6fc</Color>
+        <Color x:Key="TextMuted">#8b949e</Color>
+
+        <SolidColorBrush x:Key="BrushBgDark" Color="{StaticResource BgDark}"/>
+        <SolidColorBrush x:Key="BrushSurface" Color="{StaticResource SurfaceDark}"/>
+        <SolidColorBrush x:Key="BrushSurfaceElevated" Color="{StaticResource SurfaceElevated}"/>
+        <SolidColorBrush x:Key="BrushBorder" Color="{StaticResource BorderMuted}"/>
+        <SolidColorBrush x:Key="BrushAccent" Color="{StaticResource PrimaryAccent}"/>
+        <SolidColorBrush x:Key="BrushTextHigh" Color="{StaticResource TextHigh}"/>
+        <SolidColorBrush x:Key="BrushTextMuted" Color="{StaticResource TextMuted}"/>
+    </Application.Resources>
 </Application>

@@ -1,78 +1,89 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:POS.Desktop.ViewModels"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="1280" d:DesignHeight="820"
-        Width="1280" Height="820"
-        WindowStartupLocation="CenterScreen"
         x:Class="POS.Desktop.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Title="Retail POS Enterprise Suite"
-        Background="#181818">
+        Title="RetailPOS Enterprise Station"
+        Width="1320" Height="860"
+        WindowStartupLocation="CenterScreen"
+        Background="#0e1117">
 
-    <Grid ColumnDefinitions="240, *">
+    <Grid ColumnDefinitions="250, *">
         
         <!-- SIDEBAR NAVIGATION -->
-        <Border Grid.Column="0" Background="#1e1e1e" BorderBrush="#2d2d2d" BorderThickness="0,0,1,0">
-            <Grid RowDefinitions="Auto, *, Auto" Margin="14">
+        <Border Grid.Column="0" Background="#141820" BorderBrush="#222834" BorderThickness="0,0,1,0">
+            <Grid RowDefinitions="Auto, *, Auto" Margin="16,20,16,16">
                 
                 <!-- BRANDING -->
-                <StackPanel Grid.Row="0" Spacing="4" Margin="0,0,0,24">
-                    <TextBlock Text="RETAIL POS" FontSize="20" FontWeight="Black" Foreground="White" LetterSpacing="1"/>
-                    <TextBlock Text="Enterprise Edition" FontSize="11" Foreground="#4ec9b0" FontWeight="SemiBold"/>
+                <StackPanel Grid.Row="0" Spacing="4" Margin="6,0,0,28">
+                    <Grid ColumnDefinitions="Auto, *">
+                        <Border Grid.Column="0" Width="32" Height="32" Background="#00E5A3" CornerRadius="8" Margin="0,0,10,0">
+                            <TextBlock Text="⚡" FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock Text="RETAILPOS" FontSize="18" FontWeight="Black" Foreground="#f0f6fc" LetterSpacing="0.8"/>
+                            <TextBlock Text="Enterprise v2.0" FontSize="11" Foreground="#00E5A3" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Grid>
                 </StackPanel>
 
                 <!-- NAV BUTTONS -->
-                <StackPanel Grid.Row="1" Spacing="8">
-                    <!-- Dashboard (Manager Only) -->
-                    <Button Content="📊 Dashboard" 
+                <StackPanel Grid.Row="1" Spacing="6">
+                    <TextBlock Text="STORE OPERATIONS" FontSize="10" FontWeight="Bold" Foreground="#656e7b" LetterSpacing="1" Margin="8,0,0,6"/>
+
+                    <!-- Terminal -->
+                    <Button Content="🛒   Register Terminal" 
+                            Command="{Binding NavigateTerminalCommand}" 
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" 
+                            Background="#1b212c" Foreground="#e6edf3" Padding="14,11" CornerRadius="8" FontSize="13"/>
+
+                    <TextBlock Text="MANAGEMENT &amp; AUDIT" FontSize="10" FontWeight="Bold" Foreground="#656e7b" LetterSpacing="1" Margin="8,16,0,6" IsVisible="{Binding IsManager}"/>
+
+                    <!-- Dashboard -->
+                    <Button Content="📊   Analytics Hub" 
                             IsVisible="{Binding IsManager}" 
                             Command="{Binding NavigateDashboardCommand}" 
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" 
-                            Background="#2d2d2d" Foreground="White" Padding="12,10" CornerRadius="6" FontWeight="SemiBold"/>
-
-                    <!-- Register Terminal -->
-                    <Button Content="🛒 POS Terminal" 
-                            Command="{Binding NavigateTerminalCommand}" 
-                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" 
-                            Background="#2d2d2d" Foreground="White" Padding="12,10" CornerRadius="6" FontWeight="SemiBold"/>
+                            Background="#181e28" Foreground="#c9d1d9" Padding="14,10" CornerRadius="8" FontSize="13"/>
 
                     <!-- Inventory CRUD -->
-                    <Button Content="📦 Inventory CRUD" 
+                    <Button Content="📦   Stock &amp; Inventory" 
                             IsVisible="{Binding IsManager}" 
                             Command="{Binding NavigateInventoryCommand}" 
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" 
-                            Background="#2d2d2d" Foreground="White" Padding="12,10" CornerRadius="6" FontWeight="SemiBold"/>
+                            Background="#181e28" Foreground="#c9d1d9" Padding="14,10" CornerRadius="8" FontSize="13"/>
 
                     <!-- Customers CRUD -->
-                    <Button Content="👥 Customer CRM" 
+                    <Button Content="👥   Loyalty Customers" 
                             IsVisible="{Binding IsManager}" 
                             Command="{Binding NavigateCustomersCommand}" 
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" 
-                            Background="#2d2d2d" Foreground="White" Padding="12,10" CornerRadius="6" FontWeight="SemiBold"/>
+                            Background="#181e28" Foreground="#c9d1d9" Padding="14,10" CornerRadius="8" FontSize="13"/>
 
                     <!-- Staff CRUD -->
-                    <Button Content="👔 Staff Accounts" 
+                    <Button Content="👔   Operator Staff" 
                             IsVisible="{Binding IsManager}" 
                             Command="{Binding NavigateStaffCommand}" 
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" 
-                            Background="#2d2d2d" Foreground="White" Padding="12,10" CornerRadius="6" FontWeight="SemiBold"/>
+                            Background="#181e28" Foreground="#c9d1d9" Padding="14,10" CornerRadius="8" FontSize="13"/>
 
                     <!-- Shift & Reports -->
-                    <Button Content="📑 Shift &amp; Reports" 
+                    <Button Content="📑   Audits &amp; Exports" 
                             IsVisible="{Binding IsManager}" 
                             Command="{Binding NavigateShiftAuditCommand}" 
                             HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" 
-                            Background="#2d2d2d" Foreground="White" Padding="12,10" CornerRadius="6" FontWeight="SemiBold"/>
+                            Background="#181e28" Foreground="#c9d1d9" Padding="14,10" CornerRadius="8" FontSize="13"/>
                 </StackPanel>
 
                 <!-- USER BADGE & LOGOUT -->
-                <Border Grid.Row="2" Background="#252526" CornerRadius="6" Padding="12">
-                    <StackPanel Spacing="8">
-                        <TextBlock Text="{Binding UserDisplayText}" FontSize="13" Foreground="#4ec9b0" FontWeight="Bold"/>
-                        <Button Content="Logout" Click="LogoutButton_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#d9534f" Foreground="White" FontWeight="Bold" Padding="8,4" CornerRadius="4"/>
-                    </StackPanel>
+                <Border Grid.Row="2" Background="#1a202b" BorderBrush="#262f3e" BorderThickness="1" CornerRadius="10" Padding="12">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding UserDisplayText}" FontSize="12" Foreground="#f0f6fc" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Text="Active Session" FontSize="10" Foreground="#00E5A3"/>
+                        </StackPanel>
+                        <Button Grid.Column="1" Content="Exit" Click="LogoutButton_Click" Background="#2c1a1f" Foreground="#ff7b72" FontSize="11" Padding="10,6" CornerRadius="6"/>
+                    </Grid>
                 </Border>
             </Grid>
         </Border>
@@ -80,15 +91,24 @@
         <!-- MAIN WORKSPACE -->
         <Grid Grid.Column="1" RowDefinitions="Auto, *">
             
-            <!-- TOP WORKSPACE HEADER -->
-            <Border Grid.Row="0" Background="#1e1e1e" BorderBrush="#2d2d2d" BorderThickness="0,0,0,1" Padding="20,12">
+            <!-- TOP WORKSPACE HEADER BAR -->
+            <Border Grid.Row="0" Background="#141820" BorderBrush="#222834" BorderThickness="0,0,0,1" Padding="28,14">
                 <Grid ColumnDefinitions="*, Auto">
-                    <TextBlock Grid.Column="0" Text="{Binding CurrentSectionTitle}" FontSize="18" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
-                    <TextBlock Grid.Column="1" Text="Status: Terminal Ready" FontSize="12" Foreground="#4ec9b0" VerticalAlignment="Center"/>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="{Binding CurrentSectionTitle}" FontSize="18" FontWeight="Bold" Foreground="#f0f6fc"/>
+                        <TextBlock Text="Store Station #01 • Local Engine Online" FontSize="11" Foreground="#8b949e"/>
+                    </StackPanel>
+                    
+                    <Border Grid.Column="1" Background="#192a24" BorderBrush="#00E5A3" BorderThickness="1" CornerRadius="20" Padding="12,5" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <Ellipse Width="7" Height="7" Fill="#00E5A3"/>
+                            <TextBlock Text="CONNECTED" FontSize="10" FontWeight="Bold" Foreground="#00E5A3"/>
+                        </StackPanel>
+                    </Border>
                 </Grid>
             </Border>
 
-            <!-- DYNAMIC ACTIVE VIEW (Swapped by ViewLocator) -->
+            <!-- DYNAMIC ACTIVE VIEW -->
             <ContentControl Grid.Row="1" Content="{Binding CurrentView}"/>
         </Grid>
     </Grid>

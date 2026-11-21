@@ -14,5 +14,5 @@ public class HeldOrder
     public decimal DiscountPercent { get; set; }
     public decimal TotalPreview { get; set; }
 
-    public string Summary => $"#{HoldId} ({HeldAt:HH:mm}) • {(Customer?.Name ?? "Walk-in")} • {Items.Sum(i => i.Quantity)} items (${TotalPreview:F2})";
+    public string Summary => $"#{HoldId} ({HeldAt:HH:mm}) • {(Customer?.Name ?? "Walk-in")} • {Items.Sum(i => i.Quantity)} items (LKR {TotalPreview:N2})";
 }

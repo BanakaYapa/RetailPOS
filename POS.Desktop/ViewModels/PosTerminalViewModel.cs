@@ -33,7 +33,7 @@ public class PosTerminalViewModel : ViewModelBase
         }
     }
 
-    private string _statusMessage = "Ready to scan or select items.";
+    private string _statusMessage = "Ready to scan or tap an item tile";
     public string StatusMessage
     {
         get => _statusMessage;
@@ -67,7 +67,7 @@ public class PosTerminalViewModel : ViewModelBase
     }
 
     public string CustomerStatusText => SelectedCustomer == null
-        ? "No customer attached (Walk-in)"
+        ? "Walk-In Guest"
         : $"{SelectedCustomer.Name} • {SelectedCustomer.LoyaltyPoints} pts";
 
     private bool _redeemPointsApplied;
@@ -130,11 +130,13 @@ public class PosTerminalViewModel : ViewModelBase
         {
             this.RaiseAndSetIfChanged(ref _selectedPaymentMethod, value);
             this.RaisePropertyChanged(nameof(IsCashPayment));
+            this.RaisePropertyChanged(nameof(IsCardPayment));
             CalculateChange();
         }
     }
 
     public bool IsCashPayment => SelectedPaymentMethod == "Cash";
+    public bool IsCardPayment => SelectedPaymentMethod == "Card";
 
     private string _amountTenderedText = string.Empty;
     public string AmountTenderedText
@@ -154,7 +156,7 @@ public class PosTerminalViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _changeDue, value);
     }
 
-    private string _lastReceipt = string.Empty;
+    private string _lastReceipt = "Complete a sale to preview thermal receipt...";
     public string LastReceipt
     {
         get => _lastReceipt;
@@ -172,6 +174,7 @@ public class PosTerminalViewModel : ViewModelBase
     public ReactiveCommand<Unit, Unit> LookupOrAddCustomerCommand { get; }
     public ReactiveCommand<Unit, Unit> ToggleRedeemPointsCommand { get; }
     public ReactiveCommand<Unit, Unit> ClearCustomerCommand { get; }
+    public ReactiveCommand<string, Unit> QuickTenderCommand { get; }
 
     public PosTerminalViewModel(User user)
     {
@@ -179,6 +182,15 @@ public class PosTerminalViewModel : ViewModelBase
         LoadProducts();
 
         AddToCartCommand = ReactiveCommand.Create<Product>(AddProductToCart);
+
+        QuickTenderCommand = ReactiveCommand.Create<string>(preset =>
+        {
+            SelectedPaymentMethod = "Cash";
+            if (preset == "Exact")
+                AmountTenderedText = CartTotal.ToString("F2");
+            else
+                AmountTenderedText = preset;
+        });
 
         LookupOrAddCustomerCommand = ReactiveCommand.Create(() =>
         {
@@ -195,21 +207,22 @@ public class PosTerminalViewModel : ViewModelBase
             {
                 SelectedCustomer = existing;
                 CustomerNameInput = existing.Name;
-                StatusMessage = $"Customer: {existing.Name} ({existing.LoyaltyPoints} pts).";
+                StatusMessage = $"Attached {existing.Name} ({existing.LoyaltyPoints} pts)";
             }
             else
             {
-                var newName = string.IsNullOrWhiteSpace(CustomerNameInput) ? $"Customer {phone}" : CustomerNameInput.Trim();
+                var newName = string.IsNullOrWhiteSpace(CustomerNameInput) ? $"Member {phone}" : CustomerNameInput.Trim();
                 var created = new Customer
                 {
                     PhoneNumber = phone,
                     Name = newName,
-                    LoyaltyPoints = 0
+                    LoyaltyPoints = 0,
+                    IsActive = true
                 };
                 context.Customers.Add(created);
                 context.SaveChanges();
                 SelectedCustomer = created;
-                StatusMessage = $"Registered customer: {created.Name}.";
+                StatusMessage = $"Registered new member: {created.Name}";
             }
         });
 
@@ -217,11 +230,11 @@ public class PosTerminalViewModel : ViewModelBase
         {
             if (SelectedCustomer == null || SelectedCustomer.LoyaltyPoints < 100)
             {
-                StatusMessage = "Customer needs at least 100 points to redeem $5.00 off.";
+                StatusMessage = "100 points required for LKR 500.00 loyalty reward.";
                 return;
             }
             RedeemPointsApplied = !RedeemPointsApplied;
-            StatusMessage = RedeemPointsApplied ? "Redeemed 100 pts (-$5.00)" : "Redemption removed.";
+            StatusMessage = RedeemPointsApplied ? "Applied LKR 500.00 loyalty reward!" : "Removed loyalty reward.";
         });
 
         ClearCustomerCommand = ReactiveCommand.Create(() =>
@@ -240,6 +253,7 @@ public class PosTerminalViewModel : ViewModelBase
             {
                 item.Quantity++;
                 RecalculateTotals();
+                StatusMessage = $"Added {item.Product.Name} (x{item.Quantity})";
             }
             else
             {
@@ -276,7 +290,7 @@ public class PosTerminalViewModel : ViewModelBase
             RecalculateTotals();
             AmountTenderedText = string.Empty;
             ChangeDue = 0;
-            StatusMessage = "Cart cleared.";
+            StatusMessage = "Order cleared.";
         });
 
         HoldCartCommand = ReactiveCommand.Create(() =>
@@ -302,7 +316,7 @@ public class PosTerminalViewModel : ViewModelBase
             RedeemPointsApplied = false;
             AmountTenderedText = string.Empty;
             RecalculateTotals();
-            StatusMessage = $"Order #{held.HoldId} held.";
+            StatusMessage = $"Parked Order #{held.HoldId}";
         });
 
         RecallHeldOrderCommand = ReactiveCommand.Create<HeldOrder>(held =>
@@ -317,14 +331,14 @@ public class PosTerminalViewModel : ViewModelBase
             RedeemPointsApplied = false;
             HeldOrders.Remove(held);
             RecalculateTotals();
-            StatusMessage = $"Order #{held.HoldId} recalled.";
+            StatusMessage = $"Recalled Order #{held.HoldId}";
         });
 
         CheckoutCommand = ReactiveCommand.Create(() =>
         {
             if (!CartItems.Any())
             {
-                StatusMessage = "Cart is empty.";
+                StatusMessage = "Add items to the cart before charging.";
                 return;
             }
 
@@ -333,7 +347,7 @@ public class PosTerminalViewModel : ViewModelBase
             {
                 if (!decimal.TryParse(AmountTenderedText, out tendered) || tendered < CartTotal)
                 {
-                    StatusMessage = $"Tendered must be at least ${CartTotal:F2}.";
+                    StatusMessage = $"Cash tendered must be at least LKR {CartTotal:N2}.";
                     return;
                 }
             }
@@ -344,7 +358,7 @@ public class PosTerminalViewModel : ViewModelBase
             using (var context = new PosDbContext())
             {
                 int pointsRedeemed = RedeemPointsApplied ? 100 : 0;
-                int pointsEarned = (int)Math.Floor(CartTotal);
+                int pointsEarned = (int)Math.Floor(CartTotal / 100m);
 
                 completedSale = new Sale
                 {
@@ -398,7 +412,7 @@ public class PosTerminalViewModel : ViewModelBase
             }
 
             LastReceipt = ReceiptService.GenerateReceipt(completedSale, CurrentUser.Username, receiptCustomer);
-            StatusMessage = $"Sale #{completedSale.Id} done! Change: ${completedSale.ChangeDue:F2}";
+            StatusMessage = $"Sale #{completedSale.Id} settled! Change due: LKR {completedSale.ChangeDue:N2}";
 
             CartItems.Clear();
             AmountTenderedText = string.Empty;
@@ -426,6 +440,7 @@ public class PosTerminalViewModel : ViewModelBase
             {
                 existingItem.Quantity++;
                 RecalculateTotals();
+                StatusMessage = $"Added {product.Name} (x{existingItem.Quantity})";
             }
             else
             {
@@ -436,6 +451,7 @@ public class PosTerminalViewModel : ViewModelBase
         {
             CartItems.Add(new CartItem { Product = product, Quantity = 1 });
             RecalculateTotals();
+            StatusMessage = $"Added {product.Name}";
         }
     }
 
@@ -459,14 +475,14 @@ public class PosTerminalViewModel : ViewModelBase
             return;
         }
 
-        StatusMessage = $"No product found for '{code}'.";
+        StatusMessage = $"No SKU found for '{code}'.";
     }
 
     private void RecalculateTotals()
     {
         Subtotal = CartItems.Sum(ci => ci.TotalPrice);
         var percentDisc = Subtotal * (DiscountPercent / 100m);
-        var loyaltyDisc = RedeemPointsApplied ? 5.00m : 0m;
+        var loyaltyDisc = RedeemPointsApplied ? 500.00m : 0m;
         DiscountAmount = Math.Min(Subtotal, percentDisc + loyaltyDisc);
         
         var discountedSubtotal = Subtotal - DiscountAmount;
@@ -496,8 +512,10 @@ public class PosTerminalViewModel : ViewModelBase
             
             if (!_allProducts.Any())
             {
-                context.Products.Add(new Product { Name = "Wireless Barcode Scanner", Barcode = "123456", Price = 75.00m, StockQuantity = 10, IsActive = true });
-                context.Products.Add(new Product { Name = "Thermal Receipt Printer", Barcode = "654321", Price = 120.00m, StockQuantity = 5, IsActive = true });
+                context.Products.Add(new Product { Name = "Wireless Barcode Scanner", Barcode = "123456", Price = 14500.00m, StockQuantity = 10, IsActive = true });
+                context.Products.Add(new Product { Name = "Thermal Receipt Printer", Barcode = "654321", Price = 28500.00m, StockQuantity = 5, IsActive = true });
+                context.Products.Add(new Product { Name = "POS Cash Drawer Heavy Duty", Barcode = "112233", Price = 18900.00m, StockQuantity = 8, IsActive = true });
+                context.Products.Add(new Product { Name = "80mm Thermal Paper (10 Roll)", Barcode = "445566", Price = 3200.00m, StockQuantity = 25, IsActive = true });
                 context.SaveChanges();
                 _allProducts = context.Products.Where(p => p.IsActive).ToList();
             }

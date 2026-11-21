@@ -10,70 +10,73 @@
             <!-- KPI CARDS ROW -->
             <Grid ColumnDefinitions="*, *, *, *">
                 
-                <!-- Revenue Card -->
-                <Border Grid.Column="0" Background="#161b22" BorderBrush="#21262d" BorderThickness="1" CornerRadius="12" Padding="20" Margin="0,0,10,0">
+                <Border Grid.Column="0" Classes="glass-card" Padding="20" Margin="0,0,12,0">
                     <StackPanel Spacing="10">
                         <Grid ColumnDefinitions="*, Auto">
-                            <TextBlock Grid.Column="0" Text="TODAY'S REVENUE" FontSize="11" FontWeight="Bold" Foreground="#8b949e" LetterSpacing="0.6"/>
-                            <TextBlock Grid.Column="1" Text="💰" FontSize="14"/>
+                            <TextBlock Grid.Column="0" Text="TODAY'S REVENUE" FontSize="11" FontWeight="Bold" Foreground="#8B95A5" LetterSpacing="0.8"/>
+                            <Border Grid.Column="1" Width="28" Height="28" CornerRadius="8" Background="#132924">
+                                <PathIcon Data="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z" Width="15" Height="15" Foreground="#00E5A3"/>
+                            </Border>
                         </Grid>
-                        <TextBlock Text="{Binding TodayRevenue, StringFormat='${0:F2}'}" FontSize="30" FontWeight="Black" Foreground="#00E5A3"/>
-                        <TextBlock Text="Net settled from all registers" FontSize="11" Foreground="#656e7b"/>
+                        <TextBlock Text="{Binding TodayRevenue, StringFormat='LKR {0:N2}'}" FontSize="26" FontWeight="Black" Foreground="#00E5A3"/>
+                        <TextBlock Text="Net settled terminal sales" FontSize="11" Foreground="#64748B"/>
                     </StackPanel>
                 </Border>
 
-                <!-- Transactions Card -->
-                <Border Grid.Column="1" Background="#161b22" BorderBrush="#21262d" BorderThickness="1" CornerRadius="12" Padding="20" Margin="10,0,10,0">
+                <Border Grid.Column="1" Classes="glass-card" Padding="20" Margin="6,0,6,0">
                     <StackPanel Spacing="10">
                         <Grid ColumnDefinitions="*, Auto">
-                            <TextBlock Grid.Column="0" Text="SALES COUNT" FontSize="11" FontWeight="Bold" Foreground="#8b949e" LetterSpacing="0.6"/>
-                            <TextBlock Grid.Column="1" Text="🧾" FontSize="14"/>
+                            <TextBlock Grid.Column="0" Text="ORDERS COMPLETED" FontSize="11" FontWeight="Bold" Foreground="#8B95A5" LetterSpacing="0.8"/>
+                            <Border Grid.Column="1" Width="28" Height="28" CornerRadius="8" Background="#162238">
+                                <PathIcon Data="M19 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.11 0 2-.9 2-2V5c0-1.1-.89-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" Width="15" Height="15" Foreground="#38BDF8"/>
+                            </Border>
                         </Grid>
-                        <TextBlock Text="{Binding TodayTransactions}" FontSize="30" FontWeight="Black" Foreground="#58a6ff"/>
-                        <TextBlock Text="Completed orders today" FontSize="11" Foreground="#656e7b"/>
+                        <TextBlock Text="{Binding TodayTransactions}" FontSize="28" FontWeight="Black" Foreground="#F8FAFC"/>
+                        <TextBlock Text="Receipts issued today" FontSize="11" Foreground="#64748B"/>
                     </StackPanel>
                 </Border>
 
-                <!-- Active Customers Card -->
-                <Border Grid.Column="2" Background="#161b22" BorderBrush="#21262d" BorderThickness="1" CornerRadius="12" Padding="20" Margin="10,0,10,0">
+                <Border Grid.Column="2" Classes="glass-card" Padding="20" Margin="6,0,6,0">
                     <StackPanel Spacing="10">
                         <Grid ColumnDefinitions="*, Auto">
-                            <TextBlock Grid.Column="0" Text="LOYALTY MEMBERS" FontSize="11" FontWeight="Bold" Foreground="#8b949e" LetterSpacing="0.6"/>
-                            <TextBlock Grid.Column="1" Text="⭐" FontSize="14"/>
+                            <TextBlock Grid.Column="0" Text="LOYALTY MEMBERS" FontSize="11" FontWeight="Bold" Foreground="#8B95A5" LetterSpacing="0.8"/>
+                            <Border Grid.Column="1" Width="28" Height="28" CornerRadius="8" Background="#292115">
+                                <PathIcon Data="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" Width="15" Height="15" Foreground="#FBBF24"/>
+                            </Border>
                         </Grid>
-                        <TextBlock Text="{Binding TotalCustomers}" FontSize="30" FontWeight="Black" Foreground="#d29922"/>
-                        <TextBlock Text="Active CRM customer profiles" FontSize="11" Foreground="#656e7b"/>
+                        <TextBlock Text="{Binding TotalCustomers}" FontSize="28" FontWeight="Black" Foreground="#FBBF24"/>
+                        <TextBlock Text="Active CRM accounts" FontSize="11" Foreground="#64748B"/>
                     </StackPanel>
                 </Border>
 
-                <!-- Low Stock Warnings Card -->
-                <Border Grid.Column="3" Background="#161b22" BorderBrush="#21262d" BorderThickness="1" CornerRadius="12" Padding="20" Margin="10,0,0,0">
+                <Border Grid.Column="3" Classes="glass-card" Padding="20" Margin="12,0,0,0">
                     <StackPanel Spacing="10">
                         <Grid ColumnDefinitions="*, Auto">
-                            <TextBlock Grid.Column="0" Text="CRITICAL STOCK" FontSize="11" FontWeight="Bold" Foreground="#8b949e" LetterSpacing="0.6"/>
-                            <TextBlock Grid.Column="1" Text="⚠️" FontSize="14"/>
+                            <TextBlock Grid.Column="0" Text="LOW STOCK ALERTS" FontSize="11" FontWeight="Bold" Foreground="#8B95A5" LetterSpacing="0.8"/>
+                            <Border Grid.Column="1" Width="28" Height="28" CornerRadius="8" Background="#2D181E">
+                                <PathIcon Data="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z" Width="15" Height="15" Foreground="#FF7B72"/>
+                            </Border>
                         </Grid>
-                        <TextBlock Text="{Binding LowStockCount}" FontSize="30" FontWeight="Black" Foreground="#ff7b72"/>
-                        <TextBlock Text="Items with &lt;= 5 units remaining" FontSize="11" Foreground="#656e7b"/>
+                        <TextBlock Text="{Binding LowStockCount}" FontSize="28" FontWeight="Black" Foreground="#FF7B72"/>
+                        <TextBlock Text="SKUs at or below 5 units" FontSize="11" Foreground="#64748B"/>
                     </StackPanel>
                 </Border>
             </Grid>
 
             <!-- 7-DAY REVENUE BAR GRAPH -->
-            <Border Background="#161b22" BorderBrush="#21262d" BorderThickness="1" CornerRadius="12" Padding="24">
+            <Border Classes="glass-card" Padding="24">
                 <StackPanel Spacing="18">
                     <Grid ColumnDefinitions="*, Auto">
-                        <StackPanel Grid.Column="0">
-                            <TextBlock Text="7-Day Revenue Trajectory" FontSize="17" FontWeight="Bold" Foreground="#f0f6fc"/>
-                            <TextBlock Text="Aggregated daily sales volume" FontSize="12" Foreground="#8b949e"/>
+                        <StackPanel Grid.Column="0" Spacing="2">
+                            <TextBlock Text="7-Day Revenue Trajectory (LKR)" FontSize="18" FontWeight="Black" Foreground="#F8FAFC"/>
+                            <TextBlock Text="Daily gross sales volume across all active registers" FontSize="12" Foreground="#8B95A5"/>
                         </StackPanel>
-                        <Border Grid.Column="1" Background="#1f242c" CornerRadius="6" Padding="10,4">
-                            <TextBlock Text="Live Trend" FontSize="11" Foreground="#00E5A3" FontWeight="Bold"/>
+                        <Border Grid.Column="1" Background="#132924" BorderBrush="#00E5A3" BorderThickness="1" CornerRadius="8" Padding="12,6" VerticalAlignment="Center">
+                            <TextBlock Text="LIVE TELEMETRY" FontSize="10" Foreground="#00E5A3" FontWeight="Bold" LetterSpacing="0.8"/>
                         </Border>
                     </Grid>
                     
-                    <!-- Graph Surface -->
-                    <Border Background="#0e1117" BorderBrush="#1e2229" BorderThickness="1" CornerRadius="8" Padding="18" Height="240">
+                    <Border Background="#0B0E14" BorderBrush="#1E2533" BorderThickness="1" CornerRadius="10" Padding="20" Height="250">
                         <ItemsControl ItemsSource="{Binding SalesChartPoints}">
                             <ItemsControl.ItemsPanel>
                                 <ItemsPanelTemplate>
@@ -82,23 +85,22 @@
                             </ItemsControl.ItemsPanel>
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
-                                    <Grid RowDefinitions="*, Auto" Margin="12,0">
-                                        <!-- Column Bar -->
+                                    <Grid RowDefinitions="*, Auto" Margin="14,0">
                                         <Border Grid.Row="0"
                                                 VerticalAlignment="Bottom"
                                                 HorizontalAlignment="Center"
-                                                Width="46"
+                                                Width="48"
                                                 Height="{Binding BarHeightNormalized}"
-                                                Background="#238636"
-                                                CornerRadius="5,5,0,0">
+                                                Background="{StaticResource ChartBarGradient}"
+                                                CornerRadius="6,6,0,0"
+                                                BoxShadow="0 0 16 0 #3300E5A3">
                                             <ToolTip.Tip>
-                                                <TextBlock Text="{Binding TotalSales, StringFormat='${0:F2}'}" FontWeight="Bold"/>
+                                                <TextBlock Text="{Binding TotalSales, StringFormat='LKR {0:N2}'}" FontWeight="Bold"/>
                                             </ToolTip.Tip>
                                         </Border>
-                                        <!-- Labels -->
-                                        <StackPanel Grid.Row="1" HorizontalAlignment="Center" Margin="0,10,0,0" Spacing="2">
-                                            <TextBlock Text="{Binding TotalSales, StringFormat='${0:0}'}" FontSize="12" FontWeight="Bold" Foreground="#00E5A3" HorizontalAlignment="Center"/>
-                                            <TextBlock Text="{Binding DayLabel}" FontSize="10" Foreground="#8b949e" HorizontalAlignment="Center"/>
+                                        <StackPanel Grid.Row="1" HorizontalAlignment="Center" Margin="0,12,0,0" Spacing="2">
+                                            <TextBlock Text="{Binding TotalSales, StringFormat='LKR {0:N0}'}" FontSize="11" FontWeight="Bold" Foreground="#00E5A3" HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{Binding DayLabel}" FontSize="10" Foreground="#8B95A5" HorizontalAlignment="Center"/>
                                         </StackPanel>
                                     </Grid>
                                 </DataTemplate>

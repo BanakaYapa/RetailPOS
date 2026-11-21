@@ -4,41 +4,42 @@
              x:Class="POS.Desktop.Views.ShiftAuditView"
              x:DataType="vm:ShiftAuditViewModel">
 
-    <Grid ColumnDefinitions="*, 400" Margin="16">
+    <Grid ColumnDefinitions="*, 400" Margin="20">
         
         <!-- LEFT COLUMN: Terminal Audit Log Viewer -->
         <Grid Grid.Column="0" RowDefinitions="Auto, *, Auto" Margin="0,0,16,0">
-            <TextBlock Grid.Row="0" Text="End-of-Day Financial Summary &amp; Register Audit" FontSize="16" FontWeight="Bold" Foreground="White" Margin="0,0,0,10"/>
+            <TextBlock Grid.Row="0" Text="END-OF-DAY FINANCIAL RECONCILIATION" FontSize="11" FontWeight="Bold" Foreground="#8b949e" LetterSpacing="0.8" Margin="4,0,0,10"/>
             
-            <Border Grid.Row="1" Background="#111111" CornerRadius="6" Padding="12">
+            <Border Grid.Row="1" Background="#161b22" BorderBrush="#21262d" BorderThickness="1" CornerRadius="10" Padding="14">
                 <TextBox Text="{Binding ReportDisplayText}"
                          IsReadOnly="True"
                          FontFamily="Courier New, monospace"
                          FontSize="13"
-                         Background="Transparent"
-                         Foreground="#4ec9b0"
+                         Background="#0e1117"
+                         BorderThickness="0"
+                         Foreground="#00E5A3"
                          AcceptsReturn="True"
                          TextWrapping="NoWrap"/>
             </Border>
 
             <!-- Actions Bar -->
-            <Grid Grid.Row="2" ColumnDefinitions="*, *, *" Margin="0,12,0,0">
-                <Button Grid.Column="0" Content="Generate X-Report" Command="{Binding GenerateXReportCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#007acc" Foreground="White" FontWeight="Bold" Padding="10" Margin="0,0,4,0"/>
-                <Button Grid.Column="1" Content="Generate Z-Report" Command="{Binding GenerateZReportCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#d9534f" Foreground="White" FontWeight="Bold" Padding="10" Margin="4,0,4,0"/>
-                <Button Grid.Column="2" Content="Export CSV Files" Command="{Binding ExportCsvCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#28a745" Foreground="White" FontWeight="Bold" Padding="10" Margin="4,0,0,0"/>
+            <Grid Grid.Row="2" ColumnDefinitions="*, *, *" Margin="0,14,0,0">
+                <Button Grid.Column="0" Content="Generate X-Report" Command="{Binding GenerateXReportCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#1f6feb" Foreground="White" FontWeight="Bold" Padding="11" Margin="0,0,4,0"/>
+                <Button Grid.Column="1" Content="Generate Z-Report" Command="{Binding GenerateZReportCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#da3633" Foreground="White" FontWeight="Bold" Padding="11" Margin="4,0,4,0"/>
+                <Button Grid.Column="2" Content="Export CSV Files" Command="{Binding ExportCsvCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#238636" Foreground="White" FontWeight="Bold" Padding="11" Margin="4,0,0,0"/>
             </Grid>
         </Grid>
 
         <!-- RIGHT COLUMN: Customer Returns / Refunds Processing -->
-        <Border Grid.Column="1" Background="#252526" CornerRadius="8" Padding="16">
+        <Border Grid.Column="1" Background="#161b22" BorderBrush="#21262d" BorderThickness="1" CornerRadius="10" Padding="18">
             <StackPanel Spacing="14">
-                <TextBlock Text="Customer Returns &amp; Refunds" FontSize="17" FontWeight="Bold" Foreground="White"/>
-                <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="#ffd700" TextWrapping="Wrap"/>
+                <TextBlock Text="Returns &amp; Refunds Console" FontSize="17" FontWeight="Bold" Foreground="#f0f6fc"/>
+                <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="#d29922" TextWrapping="Wrap"/>
 
-                <Separator Background="#333333"/>
+                <Separator Background="#262d38"/>
 
-                <TextBlock Text="Receipt Lookup:" Foreground="#cccccc" FontSize="13" FontWeight="SemiBold"/>
-                <TextBlock Text="Enter the receipt/sale number from the printed receipt to reverse the transaction and return inventory to stock:" FontSize="11" Foreground="#888888" TextWrapping="Wrap"/>
+                <TextBlock Text="Receipt / Sale ID" Foreground="#8b949e" FontSize="11" FontWeight="SemiBold"/>
+                <TextBlock Text="Enter the numeric receipt ID to reverse the sale and automatically restore items back into inventory:" FontSize="11" Foreground="#8b949e" TextWrapping="Wrap"/>
 
                 <TextBox Text="{Binding RefundSaleIdInput}" Watermark="e.g. 1" Height="38" FontSize="14"/>
 
@@ -46,18 +47,18 @@
                         Command="{Binding ProcessRefundCommand}"
                         HorizontalAlignment="Stretch"
                         HorizontalContentAlignment="Center"
-                        Background="#c62828"
+                        Background="#da3633"
                         Foreground="White"
                         FontWeight="Bold"
-                        Padding="10"
-                        CornerRadius="4"/>
+                        Padding="11"
+                        CornerRadius="7"/>
 
-                <Border Background="#1e1e1e" CornerRadius="6" Padding="12" Margin="0,10,0,0">
+                <Border Background="#1a202a" BorderBrush="#252e3b" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,8,0,0">
                     <StackPanel Spacing="6">
-                        <TextBlock Text="Audit Guarantee:" FontWeight="Bold" Foreground="#4ec9b0" FontSize="12"/>
-                        <TextBlock Text="• Sales marked refunded are excluded from future revenue KPIs." FontSize="11" Foreground="#aaaaaa" TextWrapping="Wrap"/>
-                        <TextBlock Text="• Returned items automatically increment stock levels." FontSize="11" Foreground="#aaaaaa" TextWrapping="Wrap"/>
-                        <TextBlock Text="• An immutable entry is written to the Stock Movement log." FontSize="11" Foreground="#aaaaaa" TextWrapping="Wrap"/>
+                        <TextBlock Text="Audit Protections" FontWeight="Bold" Foreground="#00E5A3" FontSize="12"/>
+                        <TextBlock Text="• Refunded sales are excluded from net revenue KPIs." FontSize="11" Foreground="#8b949e" TextWrapping="Wrap"/>
+                        <TextBlock Text="• Returned line items increment product stock levels." FontSize="11" Foreground="#8b949e" TextWrapping="Wrap"/>
+                        <TextBlock Text="• Every refund writes an immutable StockLog audit entry." FontSize="11" Foreground="#8b949e" TextWrapping="Wrap"/>
                     </StackPanel>
                 </Border>
             </StackPanel>

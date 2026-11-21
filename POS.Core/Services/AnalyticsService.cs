@@ -18,7 +18,7 @@ public class DailySalesPoint
 {
     public string DayLabel { get; set; } = string.Empty;
     public decimal TotalSales { get; set; }
-    public double BarHeightNormalized { get; set; } // 0 - 150px for native Avalonia visual bars
+    public double BarHeightNormalized { get; set; }
 }
 
 public static class AnalyticsService
@@ -41,14 +41,13 @@ public static class AnalyticsService
             LowStockItemsCount = context.Products.Count(p => p.IsActive && p.StockQuantity <= 5)
         };
 
-        // Last 7 days breakdown for visual chart
         var sevenDaysAgo = today.AddDays(-6);
         var recentSales = context.Sales
             .Where(s => s.SaleDate >= sevenDaysAgo && !s.IsRefunded)
             .ToList();
 
         var points = new List<DailySalesPoint>();
-        decimal maxDailySales = 100m; // base scale floor
+        decimal maxDailySales = 5000m;
 
         for (int i = 6; i >= 0; i--)
         {

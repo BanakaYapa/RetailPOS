@@ -1,26 +1,47 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="350"
-        Width="400" Height="350"
+        x:Class="POS.Desktop.Views.LoginWindow"
+        Title="RetailPOS — Operator Sign In"
+        Width="440" Height="490"
         WindowStartupLocation="CenterScreen"
         CanResize="False"
-        x:Class="POS.Desktop.Views.LoginWindow"
-        Title="Retail POS - Login"
-        Background="#1e1e1e">
+        TransparencyLevelHint="AcrylicBlur"
+        Background="#E60B0E14">
 
-    <StackPanel Margin="30" VerticalAlignment="Center">
-        <TextBlock Text="Retail POS Login" FontSize="22" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" Margin="0,0,0,20"/>
-        
-        <TextBlock Text="Username" Foreground="#cccccc" Margin="0,0,0,5"/>
-        <TextBox x:Name="UsernameBox" Watermark="Enter username" Height="35" Margin="0,0,0,15"/>
+    <Border Classes="glass-card" Margin="26" Padding="32">
+        <StackPanel VerticalAlignment="Center" Spacing="16">
+            <Border Width="52" Height="52" Background="{StaticResource BrandGradient}" CornerRadius="14" HorizontalAlignment="Center" BoxShadow="0 6 20 0 #6600E5A3">
+                <PathIcon Data="M13 2L3 14h9l-1 8 10-12h-9l1-8z" Width="24" Height="24" Foreground="#0B0E14"/>
+            </Border>
 
-        <TextBlock Text="Password" Foreground="#cccccc" Margin="0,0,0,5"/>
-        <TextBox x:Name="PasswordBox" PasswordChar="*" Watermark="Enter password" Height="35" Margin="0,0,0,20"/>
+            <StackPanel Spacing="4">
+                <TextBlock Text="RETAILPOS" FontSize="24" FontWeight="Black" Foreground="#F8FAFC" HorizontalAlignment="Center" LetterSpacing="1.5"/>
+                <TextBlock Text="Authenticate to unlock register terminal" FontSize="12" Foreground="#8B95A5" HorizontalAlignment="Center"/>
+            </StackPanel>
 
-        <TextBlock x:Name="ErrorText" Foreground="#ff6b6b" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+            <StackPanel Spacing="6" Margin="0,6,0,0">
+                <TextBlock Text="OPERATOR USERNAME" FontSize="10" FontWeight="Bold" Foreground="#8B95A5" LetterSpacing="1"/>
+                <TextBox x:Name="UsernameBox" Watermark="admin or cashier1" Height="40"/>
+            </StackPanel>
 
-        <Button Content="Log In" Click="LoginButton_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#007acc" Foreground="White" FontSize="16" FontWeight="Bold" Padding="10"/>
-    </StackPanel>
+            <StackPanel Spacing="6">
+                <TextBlock Text="SECURITY PASSWORD" FontSize="10" FontWeight="Bold" Foreground="#8B95A5" LetterSpacing="1"/>
+                <TextBox x:Name="PasswordBox" PasswordChar="•" Watermark="••••••••" Height="40" KeyDown="PasswordBox_KeyDown"/>
+            </StackPanel>
+
+            <TextBlock x:Name="ErrorText" Foreground="#FF7B72" FontSize="12" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+
+            <Button Content="Unlock Terminal"
+                    Click="LoginButton_Click"
+                    HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center"
+                    Background="{StaticResource CheckoutButtonGradient}"
+                    Foreground="#06120E"
+                    FontSize="14"
+                    FontWeight="Black"
+                    Padding="13"
+                    CornerRadius="10"
+                    Margin="0,4,0,0"/>
+        </StackPanel>
+    </Border>
 </Window>

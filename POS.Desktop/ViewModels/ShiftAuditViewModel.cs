@@ -109,7 +109,7 @@ public class ShiftAuditViewModel : ViewModelBase
             }
 
             context.SaveChanges();
-            StatusMessage = $"Successfully refunded Sale #{sale.Id} (${sale.TotalAmount:F2}) and restored items to stock.";
+            StatusMessage = $"Successfully refunded Sale #{sale.Id} (LKR {sale.TotalAmount:N2}) and restored items to stock.";
             RefundSaleIdInput = string.Empty;
         });
     }

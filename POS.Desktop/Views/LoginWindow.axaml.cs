@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using POS.Core.Services;
 using POS.Desktop.ViewModels;
@@ -12,30 +13,38 @@ public partial class LoginWindow : Window
         InitializeComponent();
     }
 
-    private void LoginButton_Click(object sender, RoutedEventArgs e)
+    private void LoginButton_Click(object? sender, RoutedEventArgs e)
     {
-        var username = UsernameBox.Text?.Trim();
-        var password = PasswordBox.Text?.Trim();
+        AttemptLogin();
+    }
 
-        if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
+    private void PasswordBox_KeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter)
         {
-            ErrorText.Text = "Please enter both username and password.";
-            return;
+            AttemptLogin();
+            e.Handled = true;
         }
+    }
 
-        var authenticatedUser = AuthService.Authenticate(username, password);
-        if (authenticatedUser != null)
+    private void AttemptLogin()
+    {
+        var username = UsernameBox.Text?.Trim() ?? string.Empty;
+        var password = PasswordBox.Text ?? string.Empty;
+
+        var user = AuthService.Authenticate(username, password);
+        if (user != null && user.IsActive)
         {
             var mainWindow = new MainWindow
             {
-                DataContext = new MainViewModel(authenticatedUser)
+                DataContext = new MainViewModel(user)
             };
             mainWindow.Show();
             this.Close();
         }
         else
         {
-            ErrorText.Text = "Invalid username or password.";
+            ErrorText.Text = "Invalid username or password, or account is inactive.";
         }
     }
 }

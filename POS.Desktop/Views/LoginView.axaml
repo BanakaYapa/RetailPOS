@@ -1,14 +1,8 @@
-<Window xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="POS.Desktop.Views.LoginWindow"
-        Title="RetailPOS — Operator Sign In"
-        Width="440" Height="490"
-        WindowStartupLocation="CenterScreen"
-        CanResize="False"
-        TransparencyLevelHint="AcrylicBlur"
-        Background="#E60B0E14">
+        x:Class="POS.Desktop.Views.LoginView">
 
-    <Border Classes="glass-card" Margin="26" Padding="32">
+    <Border Classes="glass-card" Width="420" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="32">
         <StackPanel VerticalAlignment="Center" Spacing="16">
             <Border Width="52" Height="52" Background="{StaticResource BrandGradient}" CornerRadius="14" HorizontalAlignment="Center" BoxShadow="0 6 20 0 #6600E5A3">
                 <PathIcon Data="M13 2L3 14h9l-1 8 10-12h-9l1-8z" Width="24" Height="24" Foreground="#0B0E14"/>
@@ -44,4 +38,4 @@
                     Margin="0,4,0,0"/>
         </StackPanel>
     </Border>
-</Window>
+</UserControl>

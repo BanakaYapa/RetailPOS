@@ -36,7 +36,7 @@
     </Application.Resources>
 
     <Application.Styles>
-        <FluentTheme />
+        <StyleInclude Source="avares://Semi.Avalonia/Themes/Index.axaml"/>
 
         <!-- Global Button Physics -->
         <Style Selector="Button">

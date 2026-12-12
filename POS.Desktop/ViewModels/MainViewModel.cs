@@ -74,9 +74,12 @@ public class MainViewModel : ViewModelBase
     {
     }
 
-    public MainViewModel(User user)
+    public ReactiveCommand<Unit, Unit> LogoutCommand { get; }
+
+    public MainViewModel(User user, Action? onLogout = null)
     {
         CurrentUser = user;
+        LogoutCommand = ReactiveCommand.Create(() => { onLogout?.Invoke(); });
 
         DashboardVM = new DashboardViewModel();
         PosTerminalVM = new PosTerminalViewModel(user);

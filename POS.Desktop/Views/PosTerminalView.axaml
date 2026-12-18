@@ -3,7 +3,8 @@
              xmlns:vm="using:POS.Desktop.ViewModels"
              x:Class="POS.Desktop.Views.PosTerminalView"
              x:DataType="vm:PosTerminalViewModel"
-             x:Name="TerminalRoot">
+             x:Name="TerminalRoot"
+             KeyDown="TerminalRoot_KeyDown">
 
     <Grid ColumnDefinitions="*, 475" Margin="22">
         
@@ -30,11 +31,14 @@
             </Border>
 
             <!-- Live Register Status Toast -->
-            <Border Grid.Row="1" Background="#161D29" BorderBrush="#263144" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,0,0,14">
-                <StackPanel Orientation="Horizontal" Spacing="8">
-                    <Ellipse Width="7" Height="7" Fill="#38BDF8"/>
-                    <TextBlock Text="{Binding StatusMessage}" FontSize="12" FontWeight="SemiBold" Foreground="#E2E8F0"/>
-                </StackPanel>
+            <Border Grid.Row="1" Background="{StaticResource SurfaceSubtleBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="12,8" Margin="0,0,0,14">
+                <Grid ColumnDefinitions="*, Auto">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Ellipse Width="7" Height="7" Fill="{StaticResource InfoBrush}"/>
+                        <TextBlock Text="{Binding StatusMessage}" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="F2 Scan  •  F12 Checkout  •  Esc Clear" FontSize="11" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center"/>
+                </Grid>
             </Border>
             
             <!-- Interactive Product Tile Grid -->
@@ -160,8 +164,8 @@
 
                     <!-- Tender Toggle -->
                     <Grid ColumnDefinitions="*, *">
-                        <Button Grid.Column="0" Content="💵 Cash" Click="CashBtn_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="0,0,4,0" Background="#2563EB" Foreground="White" Padding="9"/>
-                        <Button Grid.Column="1" Content="💳 Card" Click="CardBtn_Click" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Margin="4,0,0,0" Background="#1E2533" Foreground="#E2E8F0" Padding="9"/>
+                        <Button Grid.Column="0" Content="💵 Cash" Classes="tender-toggle" Classes.active="{Binding IsCashPayment}" Click="CashBtn_Click" Margin="0,0,4,0"/>
+                        <Button Grid.Column="1" Content="💳 Card" Classes="tender-toggle" Classes.active="{Binding IsCardPayment}" Click="CardBtn_Click" Margin="4,0,0,0"/>
                     </Grid>
 
                     <!-- Quick Cash Pills (LKR Banknotes) & Tender Input -->
@@ -181,16 +185,10 @@
                     </StackPanel>
 
                     <!-- Primary Checkout CTA -->
-                    <Button Content="Charge &amp; Print Receipt"
+                    <Button Content="Charge &amp; Print Receipt (F12)"
+                            Classes="primary-cta"
                             Command="{Binding CheckoutCommand}"
-                            HorizontalAlignment="Stretch"
-                            HorizontalContentAlignment="Center"
-                            Background="{StaticResource CheckoutButtonGradient}"
-                            Foreground="#06120E"
-                            FontSize="15"
-                            FontWeight="Black"
-                            Padding="13"
-                            CornerRadius="10"/>
+                            FontSize="15"/>
 
                     <!-- Thermal Receipt Preview -->
                     <Expander Header="Thermal Receipt Preview" IsExpanded="False">

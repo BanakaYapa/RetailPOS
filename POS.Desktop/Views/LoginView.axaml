@@ -2,40 +2,55 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="POS.Desktop.Views.LoginView">
 
-    <Border Classes="glass-card" Width="420" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="32">
-        <StackPanel VerticalAlignment="Center" Spacing="16">
-            <Border Width="52" Height="52" Background="{StaticResource BrandGradient}" CornerRadius="14" HorizontalAlignment="Center" BoxShadow="0 6 20 0 #6600E5A3">
-                <PathIcon Data="M13 2L3 14h9l-1 8 10-12h-9l1-8z" Width="24" Height="24" Foreground="#0B0E14"/>
+    <Grid>
+        <!-- Ambient Radial Backdrop -->
+        <Border IsHitTestVisible="False">
+            <Border.Background>
+                <RadialGradientBrush Center="50%,35%" GradientOrigin="50%,35%" Radius="0.75">
+                    <GradientStop Color="#1A00E5A3" Offset="0"/>
+                    <GradientStop Color="#0D0284C7" Offset="0.45"/>
+                    <GradientStop Color="#000B0E14" Offset="1"/>
+                </RadialGradientBrush>
+            </Border.Background>
+        </Border>
+
+        <!-- Centered Sign-In Card -->
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="16">
+            <Border Classes="glass-card" Width="420" Padding="34">
+                <StackPanel VerticalAlignment="Center" Spacing="16">
+                    <Border Width="54" Height="54" Background="{StaticResource BrandGradient}" CornerRadius="14" HorizontalAlignment="Center" BoxShadow="0 6 22 0 #6600E5A3">
+                        <PathIcon Data="M13 2L3 14h9l-1 8 10-12h-9l1-8z" Width="24" Height="24" Foreground="#0B0E14"/>
+                    </Border>
+
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="RETAILPOS" FontSize="24" FontWeight="Black" Foreground="#F8FAFC" HorizontalAlignment="Center" LetterSpacing="1.5"/>
+                        <TextBlock Text="Authenticate to unlock register terminal" FontSize="12" Foreground="#8B95A5" HorizontalAlignment="Center"/>
+                    </StackPanel>
+
+                    <StackPanel Spacing="6" Margin="0,6,0,0">
+                        <TextBlock Text="OPERATOR USERNAME" FontSize="10" FontWeight="Bold" Foreground="#8B95A5" LetterSpacing="1"/>
+                        <TextBox x:Name="UsernameBox" Watermark="admin or cashier1" Height="42"/>
+                    </StackPanel>
+
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="SECURITY PASSWORD" FontSize="10" FontWeight="Bold" Foreground="#8B95A5" LetterSpacing="1"/>
+                        <TextBox x:Name="PasswordBox" PasswordChar="•" Watermark="••••••••" Height="42" KeyDown="PasswordBox_KeyDown"/>
+                    </StackPanel>
+
+                    <TextBlock x:Name="ErrorText" Foreground="#FF7B72" FontSize="12" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+
+                    <Button Content="Unlock Terminal"
+                            Classes="primary-cta"
+                            Click="LoginButton_Click"
+                            FontSize="14"
+                            Margin="0,4,0,0"/>
+                </StackPanel>
             </Border>
 
-            <StackPanel Spacing="4">
-                <TextBlock Text="RETAILPOS" FontSize="24" FontWeight="Black" Foreground="#F8FAFC" HorizontalAlignment="Center" LetterSpacing="1.5"/>
-                <TextBlock Text="Authenticate to unlock register terminal" FontSize="12" Foreground="#8B95A5" HorizontalAlignment="Center"/>
-            </StackPanel>
-
-            <StackPanel Spacing="6" Margin="0,6,0,0">
-                <TextBlock Text="OPERATOR USERNAME" FontSize="10" FontWeight="Bold" Foreground="#8B95A5" LetterSpacing="1"/>
-                <TextBox x:Name="UsernameBox" Watermark="admin or cashier1" Height="40"/>
-            </StackPanel>
-
-            <StackPanel Spacing="6">
-                <TextBlock Text="SECURITY PASSWORD" FontSize="10" FontWeight="Bold" Foreground="#8B95A5" LetterSpacing="1"/>
-                <TextBox x:Name="PasswordBox" PasswordChar="•" Watermark="••••••••" Height="40" KeyDown="PasswordBox_KeyDown"/>
-            </StackPanel>
-
-            <TextBlock x:Name="ErrorText" Foreground="#FF7B72" FontSize="12" HorizontalAlignment="Center" TextWrapping="Wrap"/>
-
-            <Button Content="Unlock Terminal"
-                    Click="LoginButton_Click"
-                    HorizontalAlignment="Stretch"
-                    HorizontalContentAlignment="Center"
-                    Background="{StaticResource CheckoutButtonGradient}"
-                    Foreground="#06120E"
-                    FontSize="14"
-                    FontWeight="Black"
-                    Padding="13"
-                    CornerRadius="10"
-                    Margin="0,4,0,0"/>
+            <TextBlock Text="Press Enter to sign in  •  RetailPOS Enterprise"
+                       FontSize="11"
+                       Foreground="#525E71"
+                       HorizontalAlignment="Center"/>
         </StackPanel>
-    </Border>
+    </Grid>
 </UserControl>

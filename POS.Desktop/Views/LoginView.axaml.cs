@@ -7,7 +7,11 @@ namespace POS.Desktop.Views;
 
 public partial class LoginView : UserControl
 {
-    public LoginView() { InitializeComponent(); }
+    public LoginView()
+    {
+        InitializeComponent();
+        AttachedToVisualTree += (_, _) => UsernameBox.Focus();
+    }
 
     private void LoginButton_Click(object? sender, RoutedEventArgs e) => AttemptLogin();
 

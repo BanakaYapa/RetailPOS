@@ -8,6 +8,21 @@
     </Application.DataTemplates>
 
     <Application.Resources>
+        <!-- Theme Palette Tokens -->
+        <SolidColorBrush x:Key="AccentPrimaryBrush" Color="#00E5A3"/>
+        <SolidColorBrush x:Key="AccentSubtleBrush" Color="#172A29"/>
+        <SolidColorBrush x:Key="SurfaceBaseBrush" Color="#0B0E14"/>
+        <SolidColorBrush x:Key="SurfaceSubtleBrush" Color="#111621"/>
+        <SolidColorBrush x:Key="SurfaceControlBrush" Color="#1E2533"/>
+        <SolidColorBrush x:Key="BorderSubtleBrush" Color="#232C3D"/>
+        <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F8FAFC"/>
+        <SolidColorBrush x:Key="TextSecondaryBrush" Color="#94A3B8"/>
+        <SolidColorBrush x:Key="TextMutedBrush" Color="#64748B"/>
+        <SolidColorBrush x:Key="DangerBrush" Color="#FF7B72"/>
+        <SolidColorBrush x:Key="DangerSurfaceBrush" Color="#2D181E"/>
+        <SolidColorBrush x:Key="WarningBrush" Color="#FBBF24"/>
+        <SolidColorBrush x:Key="InfoBrush" Color="#38BDF8"/>
+
         <!-- Multi-Stop Gradients -->
         <LinearGradientBrush x:Key="BrandGradient" StartPoint="0%,0%" EndPoint="100%,100%">
             <GradientStop Color="#00E5A3" Offset="0"/>
@@ -118,6 +133,48 @@
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="14"/>
             <Setter Property="BoxShadow" Value="0 8 24 0 #45000000"/>
+        </Style>
+
+        <!-- Primary Call-to-Action Button -->
+        <Style Selector="Button.primary-cta">
+            <Setter Property="Background" Value="{StaticResource CheckoutButtonGradient}"/>
+            <Setter Property="Foreground" Value="#06120E"/>
+            <Setter Property="FontWeight" Value="Black"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="Padding" Value="13"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Tender Method Toggle (Cash / Card) -->
+        <Style Selector="Button.tender-toggle">
+            <Setter Property="Background" Value="{StaticResource SurfaceControlBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="9"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+        <Style Selector="Button.tender-toggle.active">
+            <Setter Property="Background" Value="{StaticResource AccentSubtleBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AccentPrimaryBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource AccentPrimaryBrush}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+        <!-- Subtle Secondary Pill -->
+        <Style Selector="Button.pill-subtle">
+            <Setter Property="Background" Value="{StaticResource SurfaceControlBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+
+        <!-- Subtle Danger Button -->
+        <Style Selector="Button.danger-subtle">
+            <Setter Property="Background" Value="{StaticResource DangerSurfaceBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource DangerBrush}"/>
         </Style>
     </Application.Styles>
 </Application>

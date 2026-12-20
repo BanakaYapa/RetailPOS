@@ -5,6 +5,7 @@
         Width="1360" Height="880"
         MinWidth="900" MinHeight="600"
         WindowStartupLocation="CenterScreen"
+        WindowState="FullScreen"
         TransparencyLevelHint="AcrylicBlur"
         Background="#E60B0E14">
     <TransitioningContentControl Content="{Binding Content}">

@@ -11,7 +11,7 @@
             
             <Border Grid.Row="0" Classes="glass-card" Padding="10" Margin="0,0,0,12">
                 <TextBox Text="{Binding SearchFilter}"
-                         Watermark="Search products by name or barcode..."
+                         Watermark="Search products by name, barcode, or category..."
                          Height="38"
                          FontSize="14"
                          VerticalContentAlignment="Center"/>
@@ -26,7 +26,12 @@
                             <Border Background="#1c212a" BorderBrush="#262d38" BorderThickness="1" CornerRadius="8" Padding="12,9" Margin="3,2">
                                 <Grid ColumnDefinitions="*, Auto, Auto, Auto">
                                     <StackPanel Grid.Column="0" VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="14" Foreground="#f0f6fc"/>
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="14" Foreground="#f0f6fc" VerticalAlignment="Center"/>
+                                            <Border Background="#172A29" BorderBrush="#2A4D46" BorderThickness="1" CornerRadius="5" Padding="6,2" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Category}" FontSize="10" FontWeight="SemiBold" Foreground="#00E5A3"/>
+                                            </Border>
+                                        </StackPanel>
                                         <TextBlock Text="{Binding Barcode, StringFormat='SKU: {0}'}" FontSize="11" Foreground="#8b949e" Margin="0,2,0,0"/>
                                     </StackPanel>
                                     <Border Grid.Column="1" Background="#12151b" CornerRadius="6" Padding="10,4" Margin="12,0" VerticalAlignment="Center">
@@ -69,6 +74,9 @@
 
                     <TextBlock Text="Barcode / SKU" Foreground="#8b949e" FontSize="11" FontWeight="SemiBold"/>
                     <TextBox Text="{Binding FormBarcode}" Watermark="e.g. 7891011" Height="36"/>
+
+                    <TextBlock Text="Category" Foreground="#8b949e" FontSize="11" FontWeight="SemiBold"/>
+                    <TextBox Text="{Binding FormCategory}" Watermark="e.g. Hardware, Supplies, Beverages" Height="36"/>
 
                     <Grid ColumnDefinitions="*, *">
                         <StackPanel Grid.Column="0" Margin="0,0,6,0" Spacing="4">

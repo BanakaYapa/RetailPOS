@@ -101,8 +101,8 @@
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="12"/>
             <Setter Property="Padding" Value="14"/>
-            <Setter Property="Width" Value="215"/>
-            <Setter Property="Height" Value="128"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Height" Value="132"/>
             <Setter Property="Margin" Value="0,0,12,12"/>
             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
             <Setter Property="VerticalContentAlignment" Value="Stretch"/>
@@ -175,6 +175,28 @@
         <Style Selector="Button.danger-subtle">
             <Setter Property="Background" Value="{StaticResource DangerSurfaceBrush}"/>
             <Setter Property="Foreground" Value="{StaticResource DangerBrush}"/>
+        </Style>
+
+        <!-- Category Filter Pills -->
+        <Style Selector="Button.category-pill">
+            <Setter Property="Background" Value="{StaticResource SurfaceSubtleBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BorderSubtleBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="18"/>
+            <Setter Property="Padding" Value="14,6"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+        </Style>
+        <Style Selector="Button.category-pill:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="#1B222E"/>
+            <Setter Property="TextBlock.Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+        </Style>
+        <Style Selector="Button.category-pill.active">
+            <Setter Property="Background" Value="{StaticResource AccentSubtleBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource AccentPrimaryBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource AccentPrimaryBrush}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
         </Style>
     </Application.Styles>
 </Application>

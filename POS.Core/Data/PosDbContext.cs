@@ -31,6 +31,7 @@ public class PosDbContext : DbContext
     public void EnsureSeedData()
     {
         Database.EnsureCreated();
+        EnsureProductCategoryColumn();
 
         EnsureUser("admin", "admin123", "Manager");
         EnsureUser("cashier1", "cashier123", "Cashier");
@@ -46,6 +47,42 @@ public class PosDbContext : DbContext
         }
 
         SaveChanges();
+    }
+
+    private void EnsureProductCategoryColumn()
+    {
+        var conn = Database.GetDbConnection();
+        var shouldClose = conn.State != System.Data.ConnectionState.Open;
+        if (shouldClose) conn.Open();
+
+        try
+        {
+            using var checkCmd = conn.CreateCommand();
+            checkCmd.CommandText = "PRAGMA table_info(Products);";
+            var hasCategory = false;
+            using (var reader = checkCmd.ExecuteReader())
+            {
+                while (reader.Read())
+                {
+                    if (string.Equals(reader["name"]?.ToString(), "Category", StringComparison.OrdinalIgnoreCase))
+                    {
+                        hasCategory = true;
+                        break;
+                    }
+                }
+            }
+
+            if (!hasCategory)
+            {
+                using var alterCmd = conn.CreateCommand();
+                alterCmd.CommandText = "ALTER TABLE Products ADD COLUMN Category TEXT NOT NULL DEFAULT 'General';";
+                alterCmd.ExecuteNonQuery();
+            }
+        }
+        finally
+        {
+            if (shouldClose) conn.Close();
+        }
     }
 
     private void EnsureUser(string username, string defaultPassword, string role)

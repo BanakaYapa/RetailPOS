@@ -8,8 +8,8 @@
 
     <Grid ColumnDefinitions="*, 475" Margin="22">
         
-        <!-- LEFT: Barcode Scanner Bar + Visual Product Tile Grid -->
-        <Grid Grid.Column="0" RowDefinitions="Auto, Auto, *" Margin="0,0,18,0">
+        <!-- LEFT: Barcode Scanner Bar + Category Pills + Visual Product Tile Grid -->
+        <Grid Grid.Column="0" RowDefinitions="Auto, Auto, Auto, *" Margin="0,0,18,0">
             
             <!-- Barcode Wedge Bar -->
             <Border Grid.Row="0" Classes="glass-card" Padding="12" Margin="0,0,0,12">
@@ -41,12 +41,32 @@
                 </Grid>
             </Border>
             
+            <!-- Category Quick-Filter Pills -->
+            <ScrollViewer Grid.Row="2" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled" Margin="0,0,0,12">
+                <ItemsControl ItemsSource="{Binding Categories}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Classes="category-pill"
+                                    Classes.active="{Binding IsSelected}"
+                                    Content="{Binding Name}"
+                                    Command="{Binding #TerminalRoot.DataContext.SelectCategoryCommand}"
+                                    CommandParameter="{Binding}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
             <!-- Interactive Product Tile Grid -->
-            <ScrollViewer Grid.Row="2">
+            <ScrollViewer Grid.Row="3">
                 <ItemsControl ItemsSource="{Binding Products}">
                     <ItemsControl.ItemsPanel>
                         <ItemsPanelTemplate>
-                            <WrapPanel Orientation="Horizontal"/>
+                            <UniformGrid Columns="4" VerticalAlignment="Top"/>
                         </ItemsPanelTemplate>
                     </ItemsControl.ItemsPanel>
                     <ItemsControl.ItemTemplate>
@@ -56,7 +76,10 @@
                                     CommandParameter="{Binding}">
                                 <Grid RowDefinitions="Auto, *, Auto">
                                     <Grid Grid.Row="0" ColumnDefinitions="*, Auto">
-                                        <TextBlock Grid.Column="0" Text="{Binding Barcode, StringFormat='#{0}'}" FontSize="11" FontWeight="SemiBold" Foreground="#64748B" VerticalAlignment="Center"/>
+                                        <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Category}" FontSize="10" FontWeight="Bold" Foreground="#00E5A3" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding Barcode, StringFormat='• #{0}'}" FontSize="10" FontWeight="SemiBold" Foreground="#64748B" VerticalAlignment="Center"/>
+                                        </StackPanel>
                                         <Border Grid.Column="1" Background="#0F141D" CornerRadius="6" Padding="8,3">
                                             <TextBlock Text="{Binding StockQuantity, StringFormat='{}{0} left'}" FontSize="11" FontWeight="Bold" Foreground="#94A3B8"/>
                                         </Border>

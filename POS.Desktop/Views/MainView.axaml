@@ -4,10 +4,14 @@
         x:Class="POS.Desktop.Views.MainView"
         x:DataType="vm:MainViewModel">
 
-    <Grid ColumnDefinitions="260, *">
-        
+    <SplitView IsPaneOpen="{Binding IsSidebarOpen}"
+               DisplayMode="Inline"
+               OpenPaneLength="260"
+               PaneBackground="Transparent">
+
         <!-- TRANSLUCENT SIDEBAR RAIL -->
-        <Border Grid.Column="0" Background="#CC11151E" BorderBrush="#222938" BorderThickness="0,0,1,0">
+        <SplitView.Pane>
+            <Border Background="#CC11151E" BorderBrush="#222938" BorderThickness="0,0,1,0">
             <Grid RowDefinitions="Auto, *, Auto" Margin="18,22,18,18">
                 
                 <!-- BRAND MARK -->
@@ -84,20 +88,35 @@
                     </Grid>
                 </Border>
             </Grid>
-        </Border>
+            </Border>
+        </SplitView.Pane>
 
         <!-- MAIN WORKSPACE -->
-        <Grid Grid.Column="1" RowDefinitions="Auto, *">
+        <SplitView.Content>
+            <Grid RowDefinitions="Auto, *">
             
             <!-- HEADER BAR -->
-            <Border Grid.Row="0" Background="#9911151E" BorderBrush="#222938" BorderThickness="0,0,0,1" Padding="28,16">
-                <Grid ColumnDefinitions="*, Auto">
-                    <StackPanel Grid.Column="0" Spacing="2">
+            <Border Grid.Row="0" Background="#9911151E" BorderBrush="#222938" BorderThickness="0,0,0,1" Padding="20,16,28,16">
+                <Grid ColumnDefinitions="Auto, *, Auto">
+                    <Button Grid.Column="0"
+                            Command="{Binding ToggleSidebarCommand}"
+                            Classes="pill-subtle"
+                            Width="38" Height="38"
+                            Padding="0"
+                            Margin="0,0,16,0"
+                            VerticalAlignment="Center"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"
+                            ToolTip.Tip="Toggle Sidebar">
+                        <PathIcon Data="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" Width="16" Height="16" Foreground="#E2E8F0"/>
+                    </Button>
+
+                    <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
                         <TextBlock Text="{Binding CurrentSectionTitle}" FontSize="20" FontWeight="Black" Foreground="#F8FAFC"/>
                         <TextBlock Text="{Binding CurrentSectionSubtitle}" FontSize="12" Foreground="#8B95A5"/>
                     </StackPanel>
                     
-                    <Border Grid.Column="1" Background="#132924" BorderBrush="#00E5A3" BorderThickness="1" CornerRadius="20" Padding="14,6" VerticalAlignment="Center">
+                    <Border Grid.Column="2" Background="#132924" BorderBrush="#00E5A3" BorderThickness="1" CornerRadius="20" Padding="14,6" VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal" Spacing="8">
                             <Ellipse Width="8" Height="8" Fill="#00E5A3"/>
                             <TextBlock Text="TERMINAL ONLINE" FontSize="11" FontWeight="Bold" Foreground="#00E5A3" LetterSpacing="0.8"/>
@@ -108,6 +127,7 @@
 
             <!-- DYNAMIC VIEW -->
             <ContentControl Grid.Row="1" Content="{Binding CurrentView}"/>
-        </Grid>
-    </Grid>
+            </Grid>
+        </SplitView.Content>
+    </SplitView>
 </UserControl>

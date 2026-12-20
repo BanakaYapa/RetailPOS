@@ -74,11 +74,20 @@ public class MainViewModel : ViewModelBase
     {
     }
 
+    private bool _isSidebarOpen = true;
+    public bool IsSidebarOpen
+    {
+        get => _isSidebarOpen;
+        set => this.RaiseAndSetIfChanged(ref _isSidebarOpen, value);
+    }
+
+    public ReactiveCommand<Unit, Unit> ToggleSidebarCommand { get; }
     public ReactiveCommand<Unit, Unit> LogoutCommand { get; }
 
     public MainViewModel(User user, Action? onLogout = null)
     {
         CurrentUser = user;
+        ToggleSidebarCommand = ReactiveCommand.Create(() => { IsSidebarOpen = !IsSidebarOpen; });
         LogoutCommand = ReactiveCommand.Create(() => { onLogout?.Invoke(); });
 
         DashboardVM = new DashboardViewModel();

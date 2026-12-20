@@ -10,6 +10,18 @@ using POS.Core.Services;
 
 namespace POS.Desktop.ViewModels;
 
+public class CategoryFilterItem : ReactiveObject
+{
+    public string Name { get; set; } = string.Empty;
+
+    private bool _isSelected;
+    public bool IsSelected
+    {
+        get => _isSelected;
+        set => this.RaiseAndSetIfChanged(ref _isSelected, value);
+    }
+}
+
 public class PosTerminalViewModel : ViewModelBase
 {
     private const decimal TaxRate = 0.08m;
@@ -19,8 +31,24 @@ public class PosTerminalViewModel : ViewModelBase
     public User CurrentUser { get; }
 
     public ObservableCollection<Product> Products { get; } = new();
+    public ObservableCollection<CategoryFilterItem> Categories { get; } = new();
     public ObservableCollection<CartItem> CartItems { get; } = new();
     public ObservableCollection<HeldOrder> HeldOrders { get; } = new();
+
+    private string _selectedCategory = "All";
+    public string SelectedCategory
+    {
+        get => _selectedCategory;
+        set
+        {
+            this.RaiseAndSetIfChanged(ref _selectedCategory, value);
+            foreach (var cat in Categories)
+            {
+                cat.IsSelected = string.Equals(cat.Name, value, StringComparison.OrdinalIgnoreCase);
+            }
+            FilterProducts();
+        }
+    }
 
     private string _searchQuery = string.Empty;
     public string SearchQuery
@@ -175,6 +203,7 @@ public class PosTerminalViewModel : ViewModelBase
     public ReactiveCommand<Unit, Unit> ToggleRedeemPointsCommand { get; }
     public ReactiveCommand<Unit, Unit> ClearCustomerCommand { get; }
     public ReactiveCommand<string, Unit> QuickTenderCommand { get; }
+    public ReactiveCommand<CategoryFilterItem, Unit> SelectCategoryCommand { get; }
 
     public PosTerminalViewModel(User user)
     {
@@ -182,6 +211,10 @@ public class PosTerminalViewModel : ViewModelBase
         LoadProducts();
 
         AddToCartCommand = ReactiveCommand.Create<Product>(AddProductToCart);
+        SelectCategoryCommand = ReactiveCommand.Create<CategoryFilterItem>(cat =>
+        {
+            if (cat != null) SelectedCategory = cat.Name;
+        });
 
         QuickTenderCommand = ReactiveCommand.Create<string>(preset =>
         {
@@ -512,15 +545,48 @@ public class PosTerminalViewModel : ViewModelBase
             
             if (!_allProducts.Any())
             {
-                context.Products.Add(new Product { Name = "Wireless Barcode Scanner", Barcode = "123456", Price = 14500.00m, StockQuantity = 10, IsActive = true });
-                context.Products.Add(new Product { Name = "Thermal Receipt Printer", Barcode = "654321", Price = 28500.00m, StockQuantity = 5, IsActive = true });
-                context.Products.Add(new Product { Name = "POS Cash Drawer Heavy Duty", Barcode = "112233", Price = 18900.00m, StockQuantity = 8, IsActive = true });
-                context.Products.Add(new Product { Name = "80mm Thermal Paper (10 Roll)", Barcode = "445566", Price = 3200.00m, StockQuantity = 25, IsActive = true });
+                context.Products.Add(new Product { Name = "Wireless Barcode Scanner", Barcode = "123456", Category = "Hardware", Price = 14500.00m, StockQuantity = 10, IsActive = true });
+                context.Products.Add(new Product { Name = "Thermal Receipt Printer", Barcode = "654321", Category = "Hardware", Price = 28500.00m, StockQuantity = 5, IsActive = true });
+                context.Products.Add(new Product { Name = "POS Cash Drawer Heavy Duty", Barcode = "112233", Category = "Hardware", Price = 18900.00m, StockQuantity = 8, IsActive = true });
+                context.Products.Add(new Product { Name = "80mm Thermal Paper (10 Roll)", Barcode = "445566", Category = "Supplies", Price = 3200.00m, StockQuantity = 25, IsActive = true });
                 context.SaveChanges();
                 _allProducts = context.Products.Where(p => p.IsActive).ToList();
             }
         }
+        RebuildCategories();
         FilterProducts();
+    }
+
+    private void RebuildCategories()
+    {
+        var distinct = _allProducts
+            .Select(p => string.IsNullOrWhiteSpace(p.Category) ? "General" : p.Category.Trim())
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .OrderBy(c => c)
+            .ToList();
+
+        if (!string.Equals(SelectedCategory, "All", StringComparison.OrdinalIgnoreCase) &&
+            !distinct.Any(c => string.Equals(c, SelectedCategory, StringComparison.OrdinalIgnoreCase)))
+        {
+            _selectedCategory = "All";
+            this.RaisePropertyChanged(nameof(SelectedCategory));
+        }
+
+        Categories.Clear();
+        Categories.Add(new CategoryFilterItem
+        {
+            Name = "All",
+            IsSelected = string.Equals(SelectedCategory, "All", StringComparison.OrdinalIgnoreCase)
+        });
+
+        foreach (var cat in distinct)
+        {
+            Categories.Add(new CategoryFilterItem
+            {
+                Name = cat,
+                IsSelected = string.Equals(SelectedCategory, cat, StringComparison.OrdinalIgnoreCase)
+            });
+        }
     }
 
     private void FilterProducts()
@@ -528,11 +594,22 @@ public class PosTerminalViewModel : ViewModelBase
         Products.Clear();
         var query = SearchQuery?.Trim();
 
-        var filtered = string.IsNullOrEmpty(query)
-            ? _allProducts
-            : _allProducts.Where(p =>
+        IEnumerable<Product> filtered = _allProducts;
+
+        if (!string.Equals(SelectedCategory, "All", StringComparison.OrdinalIgnoreCase))
+        {
+            filtered = filtered.Where(p =>
+                string.Equals(string.IsNullOrWhiteSpace(p.Category) ? "General" : p.Category.Trim(),
+                    SelectedCategory, StringComparison.OrdinalIgnoreCase));
+        }
+
+        if (!string.IsNullOrEmpty(query))
+        {
+            filtered = filtered.Where(p =>
                 p.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                p.Barcode.Contains(query, StringComparison.OrdinalIgnoreCase));
+                p.Barcode.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                p.Category.Contains(query, StringComparison.OrdinalIgnoreCase));
+        }
 
         foreach (var p in filtered)
         {

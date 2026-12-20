@@ -61,6 +61,13 @@ public class InventoryManagementViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _formBarcode, value);
     }
 
+    private string _formCategory = "General";
+    public string FormCategory
+    {
+        get => _formCategory;
+        set => this.RaiseAndSetIfChanged(ref _formCategory, value);
+    }
+
     private string _formPrice = string.Empty;
     public string FormPrice
     {
@@ -131,7 +138,8 @@ public class InventoryManagementViewModel : ViewModelBase
             ? _allProducts
             : _allProducts.Where(p =>
                 p.Name.Contains(q, StringComparison.OrdinalIgnoreCase) ||
-                p.Barcode.Contains(q, StringComparison.OrdinalIgnoreCase));
+                p.Barcode.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                p.Category.Contains(q, StringComparison.OrdinalIgnoreCase));
 
         foreach (var item in query)
         {
@@ -150,6 +158,7 @@ public class InventoryManagementViewModel : ViewModelBase
         FormProductId = SelectedProduct.Id;
         FormName = SelectedProduct.Name;
         FormBarcode = SelectedProduct.Barcode;
+        FormCategory = string.IsNullOrWhiteSpace(SelectedProduct.Category) ? "General" : SelectedProduct.Category;
         FormPrice = SelectedProduct.Price.ToString("F2");
         FormStock = SelectedProduct.StockQuantity.ToString();
         this.RaisePropertyChanged(nameof(IsEditing));
@@ -160,6 +169,7 @@ public class InventoryManagementViewModel : ViewModelBase
         FormProductId = 0;
         FormName = string.Empty;
         FormBarcode = string.Empty;
+        FormCategory = "General";
         FormPrice = string.Empty;
         FormStock = string.Empty;
         SelectedProduct = null;
@@ -198,10 +208,12 @@ public class InventoryManagementViewModel : ViewModelBase
                 return;
             }
 
+            var category = string.IsNullOrWhiteSpace(FormCategory) ? "General" : FormCategory.Trim();
             var newProd = new Product
             {
                 Name = FormName.Trim(),
                 Barcode = FormBarcode.Trim(),
+                Category = category,
                 Price = price,
                 StockQuantity = stock,
                 IsActive = true
@@ -234,6 +246,7 @@ public class InventoryManagementViewModel : ViewModelBase
             var delta = stock - prod.StockQuantity;
             prod.Name = FormName.Trim();
             prod.Barcode = FormBarcode.Trim();
+            prod.Category = string.IsNullOrWhiteSpace(FormCategory) ? "General" : FormCategory.Trim();
             prod.Price = price;
             prod.StockQuantity = stock;
 

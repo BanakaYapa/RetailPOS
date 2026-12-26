@@ -2,6 +2,7 @@ using System;
 using System.Reactive;
 using ReactiveUI;
 using POS.Core.Models;
+using POS.Desktop.Services;
 
 namespace POS.Desktop.ViewModels;
 
@@ -81,13 +82,31 @@ public class MainViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _isSidebarOpen, value);
     }
 
+    public bool IsSystemTheme => ThemeService.CurrentMode == AppThemeMode.System;
+    public bool IsLightTheme => ThemeService.CurrentMode == AppThemeMode.Light;
+    public bool IsDarkTheme => ThemeService.CurrentMode == AppThemeMode.Dark;
+
     public ReactiveCommand<Unit, Unit> ToggleSidebarCommand { get; }
+    public ReactiveCommand<string, Unit> SetThemeCommand { get; }
     public ReactiveCommand<Unit, Unit> LogoutCommand { get; }
 
     public MainViewModel(User user, Action? onLogout = null)
     {
         CurrentUser = user;
         ToggleSidebarCommand = ReactiveCommand.Create(() => { IsSidebarOpen = !IsSidebarOpen; });
+        SetThemeCommand = ReactiveCommand.Create<string>(modeName =>
+        {
+            if (Enum.TryParse<AppThemeMode>(modeName, ignoreCase: true, out var mode))
+            {
+                ThemeService.SetTheme(mode);
+            }
+        });
+        ThemeService.ModeChanged += _ =>
+        {
+            this.RaisePropertyChanged(nameof(IsSystemTheme));
+            this.RaisePropertyChanged(nameof(IsLightTheme));
+            this.RaisePropertyChanged(nameof(IsDarkTheme));
+        };
         LogoutCommand = ReactiveCommand.Create(() => { onLogout?.Invoke(); });
 
         DashboardVM = new DashboardViewModel();

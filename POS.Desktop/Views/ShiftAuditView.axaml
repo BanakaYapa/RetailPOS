@@ -8,16 +8,16 @@
         
         <!-- LEFT COLUMN: Terminal Audit Log Viewer -->
         <Grid Grid.Column="0" RowDefinitions="Auto, *, Auto" Margin="0,0,16,0">
-            <TextBlock Grid.Row="0" Text="END-OF-DAY FINANCIAL RECONCILIATION" FontSize="11" FontWeight="Bold" Foreground="#8b949e" LetterSpacing="0.8" Margin="4,0,0,10"/>
+            <TextBlock Grid.Row="0" Text="END-OF-DAY FINANCIAL RECONCILIATION" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" LetterSpacing="0.8" Margin="4,0,0,10"/>
             
-            <Border Grid.Row="1" Background="#161b22" BorderBrush="#21262d" BorderThickness="1" CornerRadius="10" Padding="14">
+            <Border Grid.Row="1" Background="{DynamicResource SurfaceSubtleBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="10" Padding="14">
                 <TextBox Text="{Binding ReportDisplayText}"
                          IsReadOnly="True"
                          FontFamily="Courier New, monospace"
                          FontSize="13"
-                         Background="#0e1117"
+                         Background="{DynamicResource SurfaceBaseBrush}"
                          BorderThickness="0"
-                         Foreground="#00E5A3"
+                         Foreground="{DynamicResource AccentPrimaryBrush}"
                          AcceptsReturn="True"
                          TextWrapping="NoWrap"/>
             </Border>
@@ -31,15 +31,15 @@
         </Grid>
 
         <!-- RIGHT COLUMN: Customer Returns / Refunds Processing -->
-        <Border Grid.Column="1" Background="#161b22" BorderBrush="#21262d" BorderThickness="1" CornerRadius="10" Padding="18">
+        <Border Grid.Column="1" Background="{DynamicResource SurfaceSubtleBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="10" Padding="18">
             <StackPanel Spacing="14">
-                <TextBlock Text="Returns &amp; Refunds Console" FontSize="17" FontWeight="Bold" Foreground="#f0f6fc"/>
-                <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="#d29922" TextWrapping="Wrap"/>
+                <TextBlock Text="Returns &amp; Refunds Console" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{DynamicResource WarningBrush}" TextWrapping="Wrap"/>
 
-                <Separator Background="#262d38"/>
+                <Separator Background="{DynamicResource BorderSubtleBrush}"/>
 
-                <TextBlock Text="Receipt / Sale ID" Foreground="#8b949e" FontSize="11" FontWeight="SemiBold"/>
-                <TextBlock Text="Enter the numeric receipt ID to reverse the sale and automatically restore items back into inventory:" FontSize="11" Foreground="#8b949e" TextWrapping="Wrap"/>
+                <TextBlock Text="Receipt / Sale ID" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" FontWeight="SemiBold"/>
+                <TextBlock Text="Enter the numeric receipt ID to reverse the sale and automatically restore items back into inventory:" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
 
                 <TextBox Text="{Binding RefundSaleIdInput}" Watermark="e.g. 1" Height="38" FontSize="14"/>
 
@@ -53,12 +53,12 @@
                         Padding="11"
                         CornerRadius="7"/>
 
-                <Border Background="#1a202a" BorderBrush="#252e3b" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,8,0,0">
+                <Border Background="{DynamicResource SurfaceElevatedBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,8,0,0">
                     <StackPanel Spacing="6">
-                        <TextBlock Text="Audit Protections" FontWeight="Bold" Foreground="#00E5A3" FontSize="12"/>
-                        <TextBlock Text="• Refunded sales are excluded from net revenue KPIs." FontSize="11" Foreground="#8b949e" TextWrapping="Wrap"/>
-                        <TextBlock Text="• Returned line items increment product stock levels." FontSize="11" Foreground="#8b949e" TextWrapping="Wrap"/>
-                        <TextBlock Text="• Every refund writes an immutable StockLog audit entry." FontSize="11" Foreground="#8b949e" TextWrapping="Wrap"/>
+                        <TextBlock Text="Audit Protections" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" FontSize="12"/>
+                        <TextBlock Text="• Refunded sales are excluded from net revenue KPIs." FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                        <TextBlock Text="• Returned line items increment product stock levels." FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                        <TextBlock Text="• Every refund writes an immutable StockLog audit entry." FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
                     </StackPanel>
                 </Border>
             </StackPanel>

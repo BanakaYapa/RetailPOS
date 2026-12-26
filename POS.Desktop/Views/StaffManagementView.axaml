@@ -9,7 +9,7 @@
         <!-- LEFT COLUMN: Staff Accounts Directory -->
         <Grid Grid.Column="0" RowDefinitions="Auto, *" Margin="0,0,16,0">
             
-            <Border Grid.Row="0" Background="#161b22" BorderBrush="#21262d" BorderThickness="1" CornerRadius="10" Padding="10" Margin="0,0,0,12">
+            <Border Grid.Row="0" Background="{DynamicResource SurfaceSubtleBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="10" Padding="10" Margin="0,0,0,12">
                 <TextBox Text="{Binding SearchFilter}"
                          Watermark="🔍 Search operator staff by username or role..."
                          Height="38"
@@ -17,20 +17,20 @@
                          VerticalContentAlignment="Center"/>
             </Border>
 
-            <Border Grid.Row="1" Background="#161b22" BorderBrush="#21262d" BorderThickness="1" CornerRadius="10" Padding="6">
+            <Border Grid.Row="1" Background="{DynamicResource SurfaceSubtleBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="10" Padding="6">
                 <ListBox ItemsSource="{Binding StaffList}"
                          SelectedItem="{Binding SelectedUser}"
                          Background="Transparent">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <Border Background="#1c212a" BorderBrush="#262d38" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="3,2">
+                            <Border Background="{DynamicResource SurfaceElevatedBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="3,2">
                                 <Grid ColumnDefinitions="*, Auto, Auto, Auto">
-                                    <TextBlock Grid.Column="0" Text="{Binding Username}" FontWeight="Bold" FontSize="14" Foreground="#f0f6fc" VerticalAlignment="Center"/>
-                                    <Border Grid.Column="1" Background="#192a24" BorderBrush="#00E5A3" BorderThickness="1" CornerRadius="6" Padding="10,3" Margin="12,0" VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding Role}" FontSize="11" Foreground="#00E5A3" FontWeight="Bold"/>
+                                    <TextBlock Grid.Column="0" Text="{Binding Username}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                    <Border Grid.Column="1" Background="{DynamicResource AccentSubtleBrush}" BorderBrush="{DynamicResource AccentPrimaryBrush}" BorderThickness="1" CornerRadius="6" Padding="10,3" Margin="12,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Role}" FontSize="11" Foreground="{DynamicResource AccentPrimaryBrush}" FontWeight="Bold"/>
                                     </Border>
-                                    <TextBlock Grid.Column="2" Text="{Binding IsActive, StringFormat='Active: {0}'}" FontSize="12" Foreground="#8b949e" VerticalAlignment="Center" Margin="10,0"/>
-                                    <TextBlock Grid.Column="3" Text="Manage →" FontSize="11" FontWeight="SemiBold" Foreground="#58a6ff" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding IsActive, StringFormat='Active: {0}'}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="10,0"/>
+                                    <TextBlock Grid.Column="3" Text="Manage →" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource InfoBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/>
                                 </Grid>
                             </Border>
                         </DataTemplate>
@@ -40,25 +40,25 @@
         </Grid>
 
         <!-- RIGHT COLUMN: Account Setup & Password Form -->
-        <Border Grid.Column="1" Background="#161b22" BorderBrush="#21262d" BorderThickness="1" CornerRadius="10" Padding="18">
+        <Border Grid.Column="1" Background="{DynamicResource SurfaceSubtleBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="10" Padding="18">
             <ScrollViewer>
                 <StackPanel Spacing="12">
                     
-                    <TextBlock Text="Operator Credentials" FontSize="17" FontWeight="Bold" Foreground="#f0f6fc"/>
-                    <TextBlock Text="{Binding StatusFeedback}" FontSize="12" Foreground="#d29922" TextWrapping="Wrap"/>
+                    <TextBlock Text="Operator Credentials" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock Text="{Binding StatusFeedback}" FontSize="12" Foreground="{DynamicResource WarningBrush}" TextWrapping="Wrap"/>
                     
-                    <Separator Background="#262d38"/>
+                    <Separator Background="{DynamicResource BorderSubtleBrush}"/>
 
-                    <TextBlock Text="Username" Foreground="#8b949e" FontSize="11" FontWeight="SemiBold"/>
+                    <TextBlock Text="Username" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" FontWeight="SemiBold"/>
                     <TextBox Text="{Binding FormUsername}" Watermark="e.g. cashier2" Height="36"/>
 
-                    <TextBlock Text="Access Role" Foreground="#8b949e" FontSize="11" FontWeight="SemiBold"/>
+                    <TextBlock Text="Access Role" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" FontWeight="SemiBold"/>
                     <ComboBox ItemsSource="{Binding AvailableRoles}"
                               SelectedItem="{Binding FormRole}"
                               HorizontalAlignment="Stretch"
                               Height="36"/>
 
-                    <TextBlock Text="Password (PBKDF2 Encrypted)" Foreground="#8b949e" FontSize="11" FontWeight="SemiBold"/>
+                    <TextBlock Text="Password (PBKDF2 Encrypted)" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" FontWeight="SemiBold"/>
                     <TextBox Text="{Binding FormPassword}"
                              PasswordChar="•"
                              Watermark="{Binding PasswordWatermark}"
@@ -68,7 +68,7 @@
 
                     <Grid ColumnDefinitions="*, *" Margin="0,8,0,0">
                         <Button Grid.Column="0" Content="Save Operator" Command="{Binding SaveStaffCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#1f6feb" Foreground="White" FontWeight="Bold" Padding="9" Margin="0,0,4,0"/>
-                        <Button Grid.Column="1" Content="Clear Form" Command="{Binding ResetFormCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#21262d" Foreground="#c9d1d9" Padding="9" Margin="4,0,0,0"/>
+                        <Button Grid.Column="1" Content="Clear Form" Command="{Binding ResetFormCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="{DynamicResource SurfaceControlBrush}" Foreground="{DynamicResource TextPrimaryBrush}" Padding="9" Margin="4,0,0,0"/>
                     </Grid>
 
                     <Button Content="Toggle Account Active Status"
@@ -76,8 +76,8 @@
                             Command="{Binding ToggleActiveStatusCommand}"
                             HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Center"
-                            Background="#2c1a1f"
-                            Foreground="#ff7b72"
+                            Background="{DynamicResource DangerSurfaceBrush}"
+                            Foreground="{DynamicResource DangerBrush}"
                             FontWeight="SemiBold"
                             Padding="9"/>
 

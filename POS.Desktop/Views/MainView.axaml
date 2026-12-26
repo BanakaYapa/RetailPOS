@@ -11,7 +11,7 @@
 
         <!-- TRANSLUCENT SIDEBAR RAIL -->
         <SplitView.Pane>
-            <Border Background="#CC11151E" BorderBrush="#222938" BorderThickness="0,0,1,0">
+            <Border Background="{DynamicResource SidebarBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,1,0">
             <Grid RowDefinitions="Auto, *, Auto" Margin="18,22,18,18">
                 
                 <!-- BRAND MARK -->
@@ -20,14 +20,14 @@
                         <PathIcon Data="M13 2L3 14h9l-1 8 10-12h-9l1-8z" Width="18" Height="18" Foreground="#0B0E14"/>
                     </Border>
                     <StackPanel VerticalAlignment="Center">
-                        <TextBlock Text="RETAILPOS" FontSize="18" FontWeight="Black" Foreground="#F8FAFC" LetterSpacing="1.2"/>
-                        <TextBlock Text="ENTERPRISE SUITE" FontSize="10" FontWeight="Bold" Foreground="#00E5A3" LetterSpacing="1"/>
+                        <TextBlock Text="RETAILPOS" FontSize="18" FontWeight="Black" Foreground="{DynamicResource TextPrimaryBrush}" LetterSpacing="1.2"/>
+                        <TextBlock Text="ENTERPRISE SUITE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" LetterSpacing="1"/>
                     </StackPanel>
                 </StackPanel>
 
                 <!-- VECTOR NAVIGATION -->
                 <StackPanel Grid.Row="1" Spacing="6">
-                    <TextBlock Text="POINT OF SALE" FontSize="10" FontWeight="Bold" Foreground="#525E71" LetterSpacing="1.2" Margin="10,0,0,6"/>
+                    <TextBlock Text="POINT OF SALE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" LetterSpacing="1.2" Margin="10,0,0,6"/>
 
                     <Button Classes="nav" Classes.active="{Binding IsTerminalActive}" Command="{Binding NavigateTerminalCommand}">
                         <StackPanel Orientation="Horizontal" Spacing="12">
@@ -36,7 +36,7 @@
                         </StackPanel>
                     </Button>
 
-                    <TextBlock Text="BACK OFFICE" FontSize="10" FontWeight="Bold" Foreground="#525E71" LetterSpacing="1.2" Margin="10,18,0,6" IsVisible="{Binding IsManager}"/>
+                    <TextBlock Text="BACK OFFICE" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" LetterSpacing="1.2" Margin="10,18,0,6" IsVisible="{Binding IsManager}"/>
 
                     <Button Classes="nav" Classes.active="{Binding IsDashboardActive}" IsVisible="{Binding IsManager}" Command="{Binding NavigateDashboardCommand}">
                         <StackPanel Orientation="Horizontal" Spacing="12">
@@ -77,14 +77,14 @@
                 <!-- OPERATOR SESSION CARD -->
                 <Border Grid.Row="2" Classes="glass-card" Padding="14">
                     <Grid ColumnDefinitions="Auto, *, Auto">
-                        <Border Grid.Column="0" Width="34" Height="34" CornerRadius="17" Background="#1D283A" BorderBrush="#00E5A3" BorderThickness="1" Margin="0,0,10,0">
-                            <PathIcon Data="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" Width="16" Height="16" Foreground="#00E5A3"/>
+                        <Border Grid.Column="0" Width="34" Height="34" CornerRadius="17" Background="{DynamicResource SurfaceControlBrush}" BorderBrush="{DynamicResource AccentPrimaryBrush}" BorderThickness="1" Margin="0,0,10,0">
+                            <PathIcon Data="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" Width="16" Height="16" Foreground="{DynamicResource AccentPrimaryBrush}"/>
                         </Border>
                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock Text="{Binding UserDisplayText}" FontSize="13" FontWeight="Bold" Foreground="#F8FAFC"/>
-                            <TextBlock Text="{Binding UserRoleText}" FontSize="10" FontWeight="Bold" Foreground="#00E5A3" LetterSpacing="0.6"/>
+                            <TextBlock Text="{Binding UserDisplayText}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{Binding UserRoleText}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" LetterSpacing="0.6"/>
                         </StackPanel>
-                        <Button Grid.Column="2" Content="Exit" Command="{Binding LogoutCommand}" Background="#2D181E" Foreground="#FF7B72" FontSize="11" Padding="10,6" CornerRadius="6"/>
+                        <Button Grid.Column="2" Content="Exit" Command="{Binding LogoutCommand}" Classes="danger-subtle" FontSize="11" Padding="10,6" CornerRadius="6"/>
                     </Grid>
                 </Border>
             </Grid>
@@ -96,8 +96,8 @@
             <Grid RowDefinitions="Auto, *">
             
             <!-- HEADER BAR -->
-            <Border Grid.Row="0" Background="#9911151E" BorderBrush="#222938" BorderThickness="0,0,0,1" Padding="20,16,28,16">
-                <Grid ColumnDefinitions="Auto, *, Auto">
+            <Border Grid.Row="0" Background="{DynamicResource HeaderBackgroundBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="20,16,28,16">
+                <Grid ColumnDefinitions="Auto, *, Auto, Auto">
                     <Button Grid.Column="0"
                             Command="{Binding ToggleSidebarCommand}"
                             Classes="pill-subtle"
@@ -108,18 +108,34 @@
                             HorizontalContentAlignment="Center"
                             VerticalContentAlignment="Center"
                             ToolTip.Tip="Toggle Sidebar">
-                        <PathIcon Data="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" Width="16" Height="16" Foreground="#E2E8F0"/>
+                        <PathIcon Data="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" Width="16" Height="16" Foreground="{DynamicResource TextPrimaryBrush}"/>
                     </Button>
 
                     <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding CurrentSectionTitle}" FontSize="20" FontWeight="Black" Foreground="#F8FAFC"/>
-                        <TextBlock Text="{Binding CurrentSectionSubtitle}" FontSize="12" Foreground="#8B95A5"/>
+                        <TextBlock Text="{Binding CurrentSectionTitle}" FontSize="20" FontWeight="Black" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock Text="{Binding CurrentSectionSubtitle}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
                     </StackPanel>
+
+                    <!-- THEME SWITCHER (Auto / Light / Dark) -->
+                    <Border Grid.Column="2"
+                            Background="{DynamicResource SurfaceBaseBrush}"
+                            BorderBrush="{DynamicResource BorderSubtleBrush}"
+                            BorderThickness="1"
+                            CornerRadius="9"
+                            Padding="3"
+                            Margin="0,0,14,0"
+                            VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="2">
+                            <Button Content="Auto" Classes="theme-seg" Classes.active="{Binding IsSystemTheme}" Command="{Binding SetThemeCommand}" CommandParameter="System" ToolTip.Tip="Follow System Theme"/>
+                            <Button Content="Light" Classes="theme-seg" Classes.active="{Binding IsLightTheme}" Command="{Binding SetThemeCommand}" CommandParameter="Light"/>
+                            <Button Content="Dark" Classes="theme-seg" Classes.active="{Binding IsDarkTheme}" Command="{Binding SetThemeCommand}" CommandParameter="Dark"/>
+                        </StackPanel>
+                    </Border>
                     
-                    <Border Grid.Column="2" Background="#132924" BorderBrush="#00E5A3" BorderThickness="1" CornerRadius="20" Padding="14,6" VerticalAlignment="Center">
+                    <Border Grid.Column="3" Background="{DynamicResource AccentSubtleBrush}" BorderBrush="{DynamicResource AccentPrimaryBrush}" BorderThickness="1" CornerRadius="20" Padding="14,6" VerticalAlignment="Center">
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Ellipse Width="8" Height="8" Fill="#00E5A3"/>
-                            <TextBlock Text="TERMINAL ONLINE" FontSize="11" FontWeight="Bold" Foreground="#00E5A3" LetterSpacing="0.8"/>
+                            <Ellipse Width="8" Height="8" Fill="{DynamicResource AccentPrimaryBrush}"/>
+                            <TextBlock Text="TERMINAL ONLINE" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" LetterSpacing="0.8"/>
                         </StackPanel>
                     </Border>
                 </Grid>

@@ -9,7 +9,7 @@
         <!-- LEFT COLUMN: Customer Directory -->
         <Grid Grid.Column="0" RowDefinitions="Auto, *" Margin="0,0,16,0">
             
-            <Border Grid.Row="0" Background="#161b22" BorderBrush="#21262d" BorderThickness="1" CornerRadius="10" Padding="10" Margin="0,0,0,12">
+            <Border Grid.Row="0" Background="{DynamicResource SurfaceSubtleBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="10" Padding="10" Margin="0,0,0,12">
                 <TextBox Text="{Binding SearchFilter}"
                          Watermark="🔍 Search loyalty members by name or phone number..."
                          Height="38"
@@ -17,20 +17,20 @@
                          VerticalContentAlignment="Center"/>
             </Border>
 
-            <Border Grid.Row="1" Background="#161b22" BorderBrush="#21262d" BorderThickness="1" CornerRadius="10" Padding="6">
+            <Border Grid.Row="1" Background="{DynamicResource SurfaceSubtleBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="10" Padding="6">
                 <ListBox ItemsSource="{Binding Customers}"
                          SelectedItem="{Binding SelectedCustomer}"
                          Background="Transparent">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <Border Background="#1c212a" BorderBrush="#262d38" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="3,2">
+                            <Border Background="{DynamicResource SurfaceElevatedBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="12,10" Margin="3,2">
                                 <Grid ColumnDefinitions="*, Auto, Auto, Auto">
-                                    <TextBlock Grid.Column="0" Text="{Binding Name}" FontWeight="Bold" FontSize="14" Foreground="#f0f6fc" VerticalAlignment="Center"/>
-                                    <Border Grid.Column="1" Background="#12151b" CornerRadius="6" Padding="10,4" Margin="12,0" VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding PhoneNumber}" FontSize="12" Foreground="#c9d1d9"/>
+                                    <TextBlock Grid.Column="0" Text="{Binding Name}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                    <Border Grid.Column="1" Background="{DynamicResource SurfaceBaseBrush}" CornerRadius="6" Padding="10,4" Margin="12,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding PhoneNumber}" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     </Border>
-                                    <TextBlock Grid.Column="2" Text="{Binding LoyaltyPoints, StringFormat='{}{0} pts'}" FontSize="14" FontWeight="Bold" Foreground="#d29922" VerticalAlignment="Center" Margin="10,0"/>
-                                    <TextBlock Grid.Column="3" Text="Edit →" FontSize="11" FontWeight="SemiBold" Foreground="#58a6ff" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding LoyaltyPoints, StringFormat='{}{0} pts'}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource WarningBrush}" VerticalAlignment="Center" Margin="10,0"/>
+                                    <TextBlock Grid.Column="3" Text="Edit →" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource InfoBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/>
                                 </Grid>
                             </Border>
                         </DataTemplate>
@@ -40,27 +40,27 @@
         </Grid>
 
         <!-- RIGHT COLUMN: Customer Profile Form & Points Ledger -->
-        <Border Grid.Column="1" Background="#161b22" BorderBrush="#21262d" BorderThickness="1" CornerRadius="10" Padding="18">
+        <Border Grid.Column="1" Background="{DynamicResource SurfaceSubtleBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="10" Padding="18">
             <ScrollViewer>
                 <StackPanel Spacing="12">
                     
-                    <TextBlock Text="Customer CRM Profile" FontSize="17" FontWeight="Bold" Foreground="#f0f6fc"/>
-                    <TextBlock Text="{Binding StatusFeedback}" FontSize="12" Foreground="#d29922" TextWrapping="Wrap"/>
+                    <TextBlock Text="Customer CRM Profile" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock Text="{Binding StatusFeedback}" FontSize="12" Foreground="{DynamicResource WarningBrush}" TextWrapping="Wrap"/>
                     
-                    <Separator Background="#262d38"/>
+                    <Separator Background="{DynamicResource BorderSubtleBrush}"/>
 
-                    <TextBlock Text="Full Name" Foreground="#8b949e" FontSize="11" FontWeight="SemiBold"/>
+                    <TextBlock Text="Full Name" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" FontWeight="SemiBold"/>
                     <TextBox Text="{Binding FormName}" Watermark="e.g. John Doe" Height="36"/>
 
-                    <TextBlock Text="Phone Number" Foreground="#8b949e" FontSize="11" FontWeight="SemiBold"/>
+                    <TextBlock Text="Phone Number" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" FontWeight="SemiBold"/>
                     <TextBox Text="{Binding FormPhone}" Watermark="e.g. 0771234567" Height="36"/>
 
-                    <TextBlock Text="Loyalty Points Balance" Foreground="#8b949e" FontSize="11" FontWeight="SemiBold"/>
+                    <TextBlock Text="Loyalty Points Balance" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" FontWeight="SemiBold"/>
                     <TextBox Text="{Binding FormPoints}" Watermark="0" Height="36"/>
 
                     <Grid ColumnDefinitions="*, *" Margin="0,8,0,0">
                         <Button Grid.Column="0" Content="Save Member" Command="{Binding SaveCustomerCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#1f6feb" Foreground="White" FontWeight="Bold" Padding="9" Margin="0,0,4,0"/>
-                        <Button Grid.Column="1" Content="Clear Form" Command="{Binding ResetFormCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#21262d" Foreground="#c9d1d9" Padding="9" Margin="4,0,0,0"/>
+                        <Button Grid.Column="1" Content="Clear Form" Command="{Binding ResetFormCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="{DynamicResource SurfaceControlBrush}" Foreground="{DynamicResource TextPrimaryBrush}" Padding="9" Margin="4,0,0,0"/>
                     </Grid>
 
                     <Button Content="🗑 Deactivate Selected Member"
@@ -68,17 +68,17 @@
                             Command="{Binding DeleteCustomerCommand}"
                             HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Center"
-                            Background="#2c1a1f"
-                            Foreground="#ff7b72"
+                            Background="{DynamicResource DangerSurfaceBrush}"
+                            Foreground="{DynamicResource DangerBrush}"
                             FontWeight="SemiBold"
                             Padding="9"/>
 
-                    <Separator Background="#262d38" Margin="0,8"/>
+                    <Separator Background="{DynamicResource BorderSubtleBrush}" Margin="0,8"/>
 
-                    <Border Background="#1a202a" BorderBrush="#252e3b" BorderThickness="1" CornerRadius="8" Padding="12">
+                    <Border Background="{DynamicResource SurfaceElevatedBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="12">
                         <StackPanel Spacing="8">
-                            <TextBlock Text="Points Ledger Adjustment" FontSize="13" FontWeight="Bold" Foreground="#00E5A3"/>
-                            <TextBlock Text="Award promotional points or deduct balance manually:" FontSize="11" Foreground="#8b949e" TextWrapping="Wrap"/>
+                            <TextBlock Text="Points Ledger Adjustment" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                            <TextBlock Text="Award promotional points or deduct balance manually:" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
 
                             <Grid ColumnDefinitions="*, Auto, Auto">
                                 <TextBox Grid.Column="0" Text="{Binding PointsAdjustmentDelta}" Watermark="Pts" Height="34" Margin="0,0,6,0"/>

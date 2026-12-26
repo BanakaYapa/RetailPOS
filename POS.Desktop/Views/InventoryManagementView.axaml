@@ -23,22 +23,22 @@
                          Background="Transparent">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <Border Background="#1c212a" BorderBrush="#262d38" BorderThickness="1" CornerRadius="8" Padding="12,9" Margin="3,2">
+                            <Border Background="{DynamicResource SurfaceElevatedBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="12,9" Margin="3,2">
                                 <Grid ColumnDefinitions="*, Auto, Auto, Auto">
                                     <StackPanel Grid.Column="0" VerticalAlignment="Center">
                                         <StackPanel Orientation="Horizontal" Spacing="8">
-                                            <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="14" Foreground="#f0f6fc" VerticalAlignment="Center"/>
-                                            <Border Background="#172A29" BorderBrush="#2A4D46" BorderThickness="1" CornerRadius="5" Padding="6,2" VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding Category}" FontSize="10" FontWeight="SemiBold" Foreground="#00E5A3"/>
+                                            <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                            <Border Background="{DynamicResource AccentSubtleBrush}" BorderBrush="{DynamicResource AccentBorderBrush}" BorderThickness="1" CornerRadius="5" Padding="6,2" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Category}" FontSize="10" FontWeight="SemiBold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
                                             </Border>
                                         </StackPanel>
-                                        <TextBlock Text="{Binding Barcode, StringFormat='SKU: {0}'}" FontSize="11" Foreground="#8b949e" Margin="0,2,0,0"/>
+                                        <TextBlock Text="{Binding Barcode, StringFormat='SKU: {0}'}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,2,0,0"/>
                                     </StackPanel>
-                                    <Border Grid.Column="1" Background="#12151b" CornerRadius="6" Padding="10,4" Margin="12,0" VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding StockQuantity, StringFormat='{}{0} units'}" FontSize="12" Foreground="#c9d1d9"/>
+                                    <Border Grid.Column="1" Background="{DynamicResource SurfaceBaseBrush}" CornerRadius="6" Padding="10,4" Margin="12,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding StockQuantity, StringFormat='{}{0} units'}" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}"/>
                                     </Border>
-                                    <TextBlock Grid.Column="2" Text="{Binding Price, StringFormat='LKR {0:N2}'}" FontSize="14" FontWeight="Bold" Foreground="#00E5A3" VerticalAlignment="Center" Margin="10,0"/>
-                                    <TextBlock Grid.Column="3" Text="Edit →" FontSize="11" FontWeight="SemiBold" Foreground="#58a6ff" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding Price, StringFormat='LKR {0:N2}'}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" VerticalAlignment="Center" Margin="10,0"/>
+                                    <TextBlock Grid.Column="3" Text="Edit →" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource InfoBrush}" VerticalAlignment="Center" Margin="8,0,0,0"/>
                                 </Grid>
                             </Border>
                         </DataTemplate>
@@ -46,13 +46,13 @@
                 </ListBox>
             </Border>
 
-            <TextBlock Grid.Row="2" Text="STOCK MOVEMENT AUDIT TRAIL" FontSize="11" FontWeight="Bold" Foreground="#8b949e" LetterSpacing="0.8" Margin="4,14,0,6"/>
+            <TextBlock Grid.Row="2" Text="STOCK MOVEMENT AUDIT TRAIL" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" LetterSpacing="0.8" Margin="4,14,0,6"/>
 
             <Border Grid.Row="3" Classes="glass-card" Padding="8">
                 <ListBox ItemsSource="{Binding StockLogAuditList}" Background="Transparent">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding}" FontFamily="Courier New, monospace" FontSize="11" Foreground="#00E5A3" Margin="2,1"/>
+                            <TextBlock Text="{Binding}" FontFamily="Courier New, monospace" FontSize="11" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="2,1"/>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
@@ -64,34 +64,34 @@
             <ScrollViewer>
                 <StackPanel Spacing="12">
                     
-                    <TextBlock Text="Product Editor" FontSize="17" FontWeight="Bold" Foreground="#f0f6fc"/>
-                    <TextBlock Text="{Binding StatusFeedback}" FontSize="12" Foreground="#d29922" TextWrapping="Wrap"/>
+                    <TextBlock Text="Product Editor" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock Text="{Binding StatusFeedback}" FontSize="12" Foreground="{DynamicResource WarningBrush}" TextWrapping="Wrap"/>
                     
-                    <Separator Background="#262d38"/>
+                    <Separator Background="{DynamicResource BorderSubtleBrush}"/>
 
-                    <TextBlock Text="Product Name" Foreground="#8b949e" FontSize="11" FontWeight="SemiBold"/>
+                    <TextBlock Text="Product Name" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" FontWeight="SemiBold"/>
                     <TextBox Text="{Binding FormName}" Watermark="e.g. Wireless Mouse" Height="36"/>
 
-                    <TextBlock Text="Barcode / SKU" Foreground="#8b949e" FontSize="11" FontWeight="SemiBold"/>
+                    <TextBlock Text="Barcode / SKU" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" FontWeight="SemiBold"/>
                     <TextBox Text="{Binding FormBarcode}" Watermark="e.g. 7891011" Height="36"/>
 
-                    <TextBlock Text="Category" Foreground="#8b949e" FontSize="11" FontWeight="SemiBold"/>
+                    <TextBlock Text="Category" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" FontWeight="SemiBold"/>
                     <TextBox Text="{Binding FormCategory}" Watermark="e.g. Hardware, Supplies, Beverages" Height="36"/>
 
                     <Grid ColumnDefinitions="*, *">
                         <StackPanel Grid.Column="0" Margin="0,0,6,0" Spacing="4">
-                            <TextBlock Text="Unit Price (LKR)" Foreground="#8b949e" FontSize="11" FontWeight="SemiBold"/>
+                            <TextBlock Text="Unit Price (LKR)" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" FontWeight="SemiBold"/>
                             <TextBox Text="{Binding FormPrice}" Watermark="0.00" Height="36"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" Margin="6,0,0,0" Spacing="4">
-                            <TextBlock Text="Stock Quantity" Foreground="#8b949e" FontSize="11" FontWeight="SemiBold"/>
+                            <TextBlock Text="Stock Quantity" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" FontWeight="SemiBold"/>
                             <TextBox Text="{Binding FormStock}" Watermark="0" Height="36"/>
                         </StackPanel>
                     </Grid>
 
                     <Grid ColumnDefinitions="*, *" Margin="0,8,0,0">
                         <Button Grid.Column="0" Content="Save Product" Command="{Binding SaveProductCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#238636" Foreground="White" FontWeight="Bold" Padding="9" Margin="0,0,4,0"/>
-                        <Button Grid.Column="1" Content="Clear Form" Command="{Binding ResetFormCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#21262d" Foreground="#c9d1d9" Padding="9" Margin="4,0,0,0"/>
+                        <Button Grid.Column="1" Content="Clear Form" Command="{Binding ResetFormCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="{DynamicResource SurfaceControlBrush}" Foreground="{DynamicResource TextPrimaryBrush}" Padding="9" Margin="4,0,0,0"/>
                     </Grid>
 
                     <Button Content="Deactivate Selected Product"
@@ -99,17 +99,17 @@
                             Command="{Binding DeleteProductCommand}"
                             HorizontalAlignment="Stretch"
                             HorizontalContentAlignment="Center"
-                            Background="#2c1a1f"
-                            Foreground="#ff7b72"
+                            Background="{DynamicResource DangerSurfaceBrush}"
+                            Foreground="{DynamicResource DangerBrush}"
                             FontWeight="SemiBold"
                             Padding="9"/>
 
-                    <Separator Background="#262d38" Margin="0,8"/>
+                    <Separator Background="{DynamicResource BorderSubtleBrush}" Margin="0,8"/>
 
-                    <Border Background="#1a202a" BorderBrush="#252e3b" BorderThickness="1" CornerRadius="8" Padding="12">
+                    <Border Background="{DynamicResource SurfaceElevatedBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="12">
                         <StackPanel Spacing="8">
-                            <TextBlock Text="Quick Stock Adjustment" FontSize="13" FontWeight="Bold" Foreground="#00E5A3"/>
-                            <TextBlock Text="Select a product on the left to log restocks or shrinkage:" FontSize="11" Foreground="#8b949e" TextWrapping="Wrap"/>
+                            <TextBlock Text="Quick Stock Adjustment" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}"/>
+                            <TextBlock Text="Select a product on the left to log restocks or shrinkage:" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
 
                             <Grid ColumnDefinitions="*, Auto, Auto">
                                 <TextBox Grid.Column="0" Text="{Binding AdjustQuantity}" Watermark="Qty" Height="34" Margin="0,0,6,0"/>

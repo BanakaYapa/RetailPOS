@@ -1,6 +1,8 @@
 <UserControl xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="POS.Desktop.Views.LoginView">
+        xmlns:vm="using:POS.Desktop.ViewModels"
+        x:Class="POS.Desktop.Views.LoginView"
+        x:DataType="vm:LoginViewModel">
 
     <Grid>
         <!-- Ambient Radial Backdrop -->
@@ -14,6 +16,22 @@
             </Border.Background>
         </Border>
 
+        <!-- Top-Right Theme Switcher -->
+        <Border HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Margin="24"
+                Background="{DynamicResource SurfaceSubtleBrush}"
+                BorderBrush="{DynamicResource BorderSubtleBrush}"
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="4">
+            <StackPanel Orientation="Horizontal" Spacing="2">
+                <Button Content="Auto" Classes="theme-seg" Classes.active="{Binding IsSystemTheme}" Command="{Binding SetThemeCommand}" CommandParameter="System" ToolTip.Tip="Follow System Theme"/>
+                <Button Content="Light" Classes="theme-seg" Classes.active="{Binding IsLightTheme}" Command="{Binding SetThemeCommand}" CommandParameter="Light"/>
+                <Button Content="Dark" Classes="theme-seg" Classes.active="{Binding IsDarkTheme}" Command="{Binding SetThemeCommand}" CommandParameter="Dark"/>
+            </StackPanel>
+        </Border>
+
         <!-- Centered Sign-In Card -->
         <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="16">
             <Border Classes="glass-card" Width="420" Padding="34">
@@ -23,21 +41,21 @@
                     </Border>
 
                     <StackPanel Spacing="4">
-                        <TextBlock Text="RETAILPOS" FontSize="24" FontWeight="Black" Foreground="#F8FAFC" HorizontalAlignment="Center" LetterSpacing="1.5"/>
-                        <TextBlock Text="Authenticate to unlock register terminal" FontSize="12" Foreground="#8B95A5" HorizontalAlignment="Center"/>
+                        <TextBlock Text="RETAILPOS" FontSize="24" FontWeight="Black" Foreground="{DynamicResource TextPrimaryBrush}" HorizontalAlignment="Center" LetterSpacing="1.5"/>
+                        <TextBlock Text="Authenticate to unlock register terminal" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Center"/>
                     </StackPanel>
 
                     <StackPanel Spacing="6" Margin="0,6,0,0">
-                        <TextBlock Text="OPERATOR USERNAME" FontSize="10" FontWeight="Bold" Foreground="#8B95A5" LetterSpacing="1"/>
+                        <TextBlock Text="OPERATOR USERNAME" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" LetterSpacing="1"/>
                         <TextBox x:Name="UsernameBox" Watermark="admin or cashier1" Height="42"/>
                     </StackPanel>
 
                     <StackPanel Spacing="6">
-                        <TextBlock Text="SECURITY PASSWORD" FontSize="10" FontWeight="Bold" Foreground="#8B95A5" LetterSpacing="1"/>
+                        <TextBlock Text="SECURITY PASSWORD" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondaryBrush}" LetterSpacing="1"/>
                         <TextBox x:Name="PasswordBox" PasswordChar="•" Watermark="••••••••" Height="42" KeyDown="PasswordBox_KeyDown"/>
                     </StackPanel>
 
-                    <TextBlock x:Name="ErrorText" Foreground="#FF7B72" FontSize="12" HorizontalAlignment="Center" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="ErrorText" Foreground="{DynamicResource DangerBrush}" FontSize="12" HorizontalAlignment="Center" TextWrapping="Wrap"/>
 
                     <Button Content="Unlock Terminal"
                             Classes="primary-cta"
@@ -49,7 +67,7 @@
 
             <TextBlock Text="Press Enter to sign in  •  RetailPOS Enterprise"
                        FontSize="11"
-                       Foreground="#525E71"
+                       Foreground="{DynamicResource TextMutedBrush}"
                        HorizontalAlignment="Center"/>
         </StackPanel>
     </Grid>

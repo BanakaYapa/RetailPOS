@@ -1,0 +1,152 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:POS.Desktop.ViewModels"
+             x:Class="POS.Desktop.Views.SalesHistoryView"
+             x:DataType="vm:SalesHistoryViewModel">
+
+    <Grid ColumnDefinitions="*, 420" Margin="20">
+
+        <!-- LEFT COLUMN: Search, Filter Pills & Transactions List -->
+        <Grid Grid.Column="0" RowDefinitions="Auto, Auto, *" Margin="0,0,16,0">
+
+            <!-- Search + Refresh -->
+            <Border Grid.Row="0" Classes="glass-card" Padding="10" Margin="0,0,0,12">
+                <Grid ColumnDefinitions="*, Auto">
+                    <TextBox Grid.Column="0"
+                             Text="{Binding SearchQuery}"
+                             Watermark="Search by receipt #, customer, phone, cashier, or payment..."
+                             Height="38"
+                             FontSize="14"
+                             VerticalContentAlignment="Center"
+                             Margin="0,0,8,0"/>
+                    <Button Grid.Column="1"
+                            Content="↻ Refresh"
+                            Command="{Binding RefreshCommand}"
+                            Classes="pill-subtle"
+                            Height="38"
+                            Padding="14,0"/>
+                </Grid>
+            </Border>
+
+            <!-- Status Filter Pills -->
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,12">
+                <Button Content="All" Classes="category-pill" Classes.active="{Binding IsAllFilter}" Command="{Binding SetStatusFilterCommand}" CommandParameter="All"/>
+                <Button Content="Completed" Classes="category-pill" Classes.active="{Binding IsCompletedFilter}" Command="{Binding SetStatusFilterCommand}" CommandParameter="Completed"/>
+                <Button Content="Refunded" Classes="category-pill" Classes.active="{Binding IsRefundedFilter}" Command="{Binding SetStatusFilterCommand}" CommandParameter="Refunded"/>
+            </StackPanel>
+
+            <!-- Transactions List -->
+            <Border Grid.Row="2" Classes="glass-card" Padding="6">
+                <ListBox ItemsSource="{Binding Sales}"
+                         SelectedItem="{Binding SelectedSale}"
+                         Background="Transparent">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{DynamicResource SurfaceElevatedBrush}"
+                                    BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="8"
+                                    Padding="12,10"
+                                    Margin="3,2">
+                                <Grid ColumnDefinitions="*, Auto, Auto, Auto">
+                                    <StackPanel Grid.Column="0" VerticalAlignment="Center" Spacing="2">
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <TextBlock Text="{Binding ReceiptNumber}" FontWeight="Black" FontSize="14" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                            <Border Background="{DynamicResource SurfaceBaseBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="5" Padding="6,2">
+                                                <TextBlock Text="{Binding PaymentMethod}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource InfoBrush}"/>
+                                            </Border>
+                                            <Border IsVisible="{Binding IsRefunded}" Background="{DynamicResource DangerSurfaceBrush}" CornerRadius="5" Padding="6,2">
+                                                <TextBlock Text="REFUNDED" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource DangerBrush}"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding CustomerDisplay}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                        <TextBlock FontSize="11" Foreground="{DynamicResource TextMutedBrush}">
+                                            <Run Text="{Binding DateText}"/>
+                                            <Run Text="  •  Cashier: "/>
+                                            <Run Text="{Binding CashierName}"/>
+                                        </TextBlock>
+                                    </StackPanel>
+
+                                    <Border Grid.Column="1" Background="{DynamicResource SurfaceBaseBrush}" CornerRadius="6" Padding="10,4" Margin="10,0" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding ItemCountText}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}"/>
+                                    </Border>
+
+                                    <TextBlock Grid.Column="2"
+                                               Text="{Binding TotalAmount, StringFormat='LKR {0:N2}'}"
+                                               FontSize="15"
+                                               FontWeight="Black"
+                                               Foreground="{DynamicResource AccentPrimaryBrush}"
+                                               VerticalAlignment="Center"
+                                               Margin="10,0"/>
+
+                                    <TextBlock Grid.Column="3" Text="Inspect →" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource InfoBrush}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Border>
+        </Grid>
+
+        <!-- RIGHT COLUMN: Receipt Preview & Actions -->
+        <Border Grid.Column="1" Classes="glass-card" Padding="18">
+            <Grid RowDefinitions="Auto, Auto, *, Auto">
+                <StackPanel Grid.Row="0" Spacing="4">
+                    <TextBlock Text="Receipt Inspector" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock Text="{Binding StatusMessage}" FontSize="12" Foreground="{DynamicResource WarningBrush}" TextWrapping="Wrap"/>
+                    <Separator Background="{DynamicResource BorderSubtleBrush}" Margin="0,6,0,8"/>
+                </StackPanel>
+
+                <!-- Selected Sale Summary -->
+                <Border Grid.Row="1"
+                        IsVisible="{Binding HasSelection}"
+                        Background="{DynamicResource SurfaceSubtleBrush}"
+                        BorderBrush="{DynamicResource BorderSubtleBrush}"
+                        BorderThickness="1"
+                        CornerRadius="10"
+                        Padding="12"
+                        Margin="0,0,0,12">
+                    <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto">
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding SelectedSale.ReceiptNumber}" FontSize="16" FontWeight="Black" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SelectedSale.StatusBadge}" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" VerticalAlignment="Center"/>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="{Binding SelectedSale.DateText}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,0"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SelectedSale.TotalAmount, StringFormat='LKR {0:N2}'}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource AccentPrimaryBrush}" Margin="0,4,0,0"/>
+                    </Grid>
+                </Border>
+
+                <!-- Paper Receipt Preview -->
+                <Border Grid.Row="2" Background="#F8FAFC" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,14">
+                    <TextBox Text="{Binding ReceiptPreview}"
+                             IsReadOnly="True"
+                             FontFamily="Courier New, monospace"
+                             FontSize="11.5"
+                             Background="Transparent"
+                             BorderThickness="0"
+                             Foreground="#0F172A"
+                             AcceptsReturn="True"
+                             TextWrapping="NoWrap"/>
+                </Border>
+
+                <!-- Action Buttons -->
+                <StackPanel Grid.Row="3" Spacing="8">
+                    <Button Content="Reprint &amp; Save Receipt Copy"
+                            Classes="primary-cta"
+                            IsEnabled="{Binding HasSelection}"
+                            Command="{Binding ReprintReceiptCommand}"
+                            FontSize="13"/>
+
+                    <Button Content="Issue Refund &amp; Restore Stock"
+                            IsVisible="{Binding CanRefundSelected}"
+                            Command="{Binding RefundSelectedCommand}"
+                            HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center"
+                            Background="#da3633"
+                            Foreground="White"
+                            FontWeight="Bold"
+                            Padding="10"
+                            CornerRadius="8"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

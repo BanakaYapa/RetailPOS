@@ -75,11 +75,21 @@ public class InventoryManagementViewModel : ViewModelBase
         set => this.RaiseAndSetIfChanged(ref _formPrice, value);
     }
 
-    private string _formStock = string.Empty;
+    private string _formStock = "0";
     public string FormStock
     {
         get => _formStock;
-        set => this.RaiseAndSetIfChanged(ref _formStock, value);
+        set
+        {
+            this.RaiseAndSetIfChanged(ref _formStock, value);
+            this.RaisePropertyChanged(nameof(FormStockValue));
+        }
+    }
+
+    public decimal? FormStockValue
+    {
+        get => int.TryParse(_formStock, out var v) ? v : 0;
+        set => FormStock = ((int)Math.Max(0, value ?? 0)).ToString();
     }
 
     private string _statusFeedback = "Ready.";
@@ -96,7 +106,17 @@ public class InventoryManagementViewModel : ViewModelBase
     public string AdjustQuantity
     {
         get => _adjustQuantity;
-        set => this.RaiseAndSetIfChanged(ref _adjustQuantity, value);
+        set
+        {
+            this.RaiseAndSetIfChanged(ref _adjustQuantity, value);
+            this.RaisePropertyChanged(nameof(AdjustQuantityValue));
+        }
+    }
+
+    public decimal? AdjustQuantityValue
+    {
+        get => int.TryParse(_adjustQuantity, out var v) ? v : 1;
+        set => AdjustQuantity = ((int)Math.Max(1, value ?? 1)).ToString();
     }
 
     // Commands

@@ -43,6 +43,7 @@ public class MainViewModel : ViewModelBase
             this.RaiseAndSetIfChanged(ref _activeNav, value);
             this.RaisePropertyChanged(nameof(IsDashboardActive));
             this.RaisePropertyChanged(nameof(IsTerminalActive));
+            this.RaisePropertyChanged(nameof(IsSalesHistoryActive));
             this.RaisePropertyChanged(nameof(IsInventoryActive));
             this.RaisePropertyChanged(nameof(IsCustomersActive));
             this.RaisePropertyChanged(nameof(IsStaffActive));
@@ -52,6 +53,7 @@ public class MainViewModel : ViewModelBase
 
     public bool IsDashboardActive => ActiveNav == "Dashboard";
     public bool IsTerminalActive => ActiveNav == "Terminal";
+    public bool IsSalesHistoryActive => ActiveNav == "SalesHistory";
     public bool IsInventoryActive => ActiveNav == "Inventory";
     public bool IsCustomersActive => ActiveNav == "Customers";
     public bool IsStaffActive => ActiveNav == "Staff";
@@ -59,6 +61,7 @@ public class MainViewModel : ViewModelBase
 
     public DashboardViewModel DashboardVM { get; }
     public PosTerminalViewModel PosTerminalVM { get; }
+    public SalesHistoryViewModel SalesHistoryVM { get; }
     public InventoryManagementViewModel InventoryVM { get; }
     public CustomerManagementViewModel CustomerVM { get; }
     public StaffManagementViewModel StaffVM { get; }
@@ -66,6 +69,7 @@ public class MainViewModel : ViewModelBase
 
     public ReactiveCommand<Unit, Unit> NavigateDashboardCommand { get; }
     public ReactiveCommand<Unit, Unit> NavigateTerminalCommand { get; }
+    public ReactiveCommand<Unit, Unit> NavigateSalesHistoryCommand { get; }
     public ReactiveCommand<Unit, Unit> NavigateInventoryCommand { get; }
     public ReactiveCommand<Unit, Unit> NavigateCustomersCommand { get; }
     public ReactiveCommand<Unit, Unit> NavigateStaffCommand { get; }
@@ -111,6 +115,7 @@ public class MainViewModel : ViewModelBase
 
         DashboardVM = new DashboardViewModel();
         PosTerminalVM = new PosTerminalViewModel(user);
+        SalesHistoryVM = new SalesHistoryViewModel(user);
         InventoryVM = new InventoryManagementViewModel();
         CustomerVM = new CustomerManagementViewModel();
         StaffVM = new StaffManagementViewModel();
@@ -147,6 +152,15 @@ public class MainViewModel : ViewModelBase
             CurrentView = PosTerminalVM;
             CurrentSectionTitle = "Register Terminal #01";
             CurrentSectionSubtitle = "Fast barcode checkout, loyalty & split tender";
+        });
+
+        NavigateSalesHistoryCommand = ReactiveCommand.Create(() =>
+        {
+            SalesHistoryVM.LoadSales();
+            ActiveNav = "SalesHistory";
+            CurrentView = SalesHistoryVM;
+            CurrentSectionTitle = "Sales History & Receipts";
+            CurrentSectionSubtitle = "Lookup past transactions, reprint receipts & process refunds";
         });
 
         NavigateInventoryCommand = ReactiveCommand.Create(() =>

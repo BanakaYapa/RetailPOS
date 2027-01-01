@@ -72,45 +72,12 @@ public class ShiftAuditViewModel : ViewModelBase
                 return;
             }
 
-            using var context = new PosDbContext();
-            var sale = context.Sales
-                .Include(s => s.SaleItems)
-                .FirstOrDefault(s => s.Id == saleId);
-
-            if (sale == null)
+            var (success, message) = SaleService.RefundSale(saleId, "Manager");
+            StatusMessage = message;
+            if (success)
             {
-                StatusMessage = $"Sale #{saleId} not found.";
-                return;
+                RefundSaleIdInput = string.Empty;
             }
-
-            if (sale.IsRefunded)
-            {
-                StatusMessage = $"Sale #{saleId} has already been refunded.";
-                return;
-            }
-
-            sale.IsRefunded = true;
-
-            foreach (var item in sale.SaleItems)
-            {
-                var prod = context.Products.Find(item.ProductId);
-                if (prod != null)
-                {
-                    prod.StockQuantity += item.Quantity;
-                    context.StockLogs.Add(new StockLog
-                    {
-                        ProductId = prod.Id,
-                        QuantityChanged = item.Quantity,
-                        Reason = $"Customer Refund Sale #{sale.Id}",
-                        AdjustedBy = "Manager",
-                        Timestamp = DateTime.Now
-                    });
-                }
-            }
-
-            context.SaveChanges();
-            StatusMessage = $"Successfully refunded Sale #{sale.Id} (LKR {sale.TotalAmount:N2}) and restored items to stock.";
-            RefundSaleIdInput = string.Empty;
         });
     }
 }

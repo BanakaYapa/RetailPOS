@@ -181,6 +181,18 @@
             <Setter Property="Background" Value="{DynamicResource InputFocusBackgroundBrush}"/>
         </Style>
 
+        <!-- Numeric Stepper Inputs -->
+        <Style Selector="NumericUpDown">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Background" Value="{DynamicResource InputBackgroundBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource InputBorderBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+            <Setter Property="ShowButtonSpinner" Value="True"/>
+            <Setter Property="ButtonSpinnerLocation" Value="Right"/>
+            <Setter Property="AllowSpin" Value="True"/>
+        </Style>
+
         <!-- Glass Card Container -->
         <Style Selector="Border.glass-card">
             <Setter Property="Background" Value="{DynamicResource CardSurfaceGradient}"/>

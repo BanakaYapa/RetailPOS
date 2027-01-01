@@ -63,7 +63,17 @@ public class CustomerManagementViewModel : ViewModelBase
     public string FormPoints
     {
         get => _formPoints;
-        set => this.RaiseAndSetIfChanged(ref _formPoints, value);
+        set
+        {
+            this.RaiseAndSetIfChanged(ref _formPoints, value);
+            this.RaisePropertyChanged(nameof(FormPointsValue));
+        }
+    }
+
+    public decimal? FormPointsValue
+    {
+        get => int.TryParse(_formPoints, out var v) ? v : 0;
+        set => FormPoints = ((int)Math.Max(0, value ?? 0)).ToString();
     }
 
     private string _statusFeedback = "Ready.";
@@ -80,7 +90,17 @@ public class CustomerManagementViewModel : ViewModelBase
     public string PointsAdjustmentDelta
     {
         get => _pointsAdjustmentDelta;
-        set => this.RaiseAndSetIfChanged(ref _pointsAdjustmentDelta, value);
+        set
+        {
+            this.RaiseAndSetIfChanged(ref _pointsAdjustmentDelta, value);
+            this.RaisePropertyChanged(nameof(PointsAdjustmentDeltaValue));
+        }
+    }
+
+    public decimal? PointsAdjustmentDeltaValue
+    {
+        get => int.TryParse(_pointsAdjustmentDelta, out var v) ? v : 1;
+        set => PointsAdjustmentDelta = ((int)Math.Max(1, value ?? 1)).ToString();
     }
 
     // Commands

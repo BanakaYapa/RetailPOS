@@ -7,7 +7,7 @@ namespace POS.Core.Services;
 
 public static class ReceiptService
 {
-    public static string GenerateReceipt(Sale sale, string cashierName, Customer? customer = null)
+    public static string GenerateReceipt(Sale sale, string cashierName, Customer? customer = null, bool saveToDisk = true)
     {
         var sb = new StringBuilder();
         sb.AppendLine("==========================================");
@@ -61,15 +61,18 @@ public static class ReceiptService
 
         var receiptText = sb.ToString();
 
-        try
+        if (saveToDisk)
         {
-            var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RetailPOS", "Receipts");
-            Directory.CreateDirectory(folder);
-            var filePath = Path.Combine(folder, $"Receipt_{sale.Id}_{DateTime.Now:yyyyMMddHHmmss}.txt");
-            File.WriteAllText(filePath, receiptText);
-        }
-        catch
-        {
+            try
+            {
+                var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RetailPOS", "Receipts");
+                Directory.CreateDirectory(folder);
+                var filePath = Path.Combine(folder, $"Receipt_{sale.Id}_{DateTime.Now:yyyyMMddHHmmss}.txt");
+                File.WriteAllText(filePath, receiptText);
+            }
+            catch
+            {
+            }
         }
 
         return receiptText;

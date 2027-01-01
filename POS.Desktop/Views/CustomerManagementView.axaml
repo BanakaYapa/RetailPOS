@@ -56,7 +56,7 @@
                     <TextBox Text="{Binding FormPhone}" Watermark="e.g. 0771234567" Height="36"/>
 
                     <TextBlock Text="Loyalty Points Balance" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" FontWeight="SemiBold"/>
-                    <TextBox Text="{Binding FormPoints}" Watermark="0" Height="36"/>
+                    <NumericUpDown Value="{Binding FormPointsValue}" Minimum="0" Increment="10" FormatString="0" Height="36"/>
 
                     <Grid ColumnDefinitions="*, *" Margin="0,8,0,0">
                         <Button Grid.Column="0" Content="Save Member" Command="{Binding SaveCustomerCommand}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Background="#1f6feb" Foreground="White" FontWeight="Bold" Padding="9" Margin="0,0,4,0"/>
@@ -81,7 +81,7 @@
                             <TextBlock Text="Award promotional points or deduct balance manually:" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
 
                             <Grid ColumnDefinitions="*, Auto, Auto">
-                                <TextBox Grid.Column="0" Text="{Binding PointsAdjustmentDelta}" Watermark="Pts" Height="34" Margin="0,0,6,0"/>
+                                <NumericUpDown Grid.Column="0" Value="{Binding PointsAdjustmentDeltaValue}" Minimum="1" Increment="10" FormatString="0" Height="34" Margin="0,0,6,0"/>
                                 <Button Grid.Column="1" Content="+ Award" Command="{Binding AddPointsCommand}" Background="#238636" Foreground="White" FontWeight="Bold" Padding="10,6" Margin="0,0,4,0"/>
                                 <Button Grid.Column="2" Content="- Deduct" Command="{Binding DeductPointsCommand}" Background="#da3633" Foreground="White" FontWeight="Bold" Padding="10,6"/>
                             </Grid>
